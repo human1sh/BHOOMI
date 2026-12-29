@@ -1,4 +1,4 @@
-# BHOOMI v1.0 — Indian EO Benchmark for Multi-GeoFM Evaluation & Cloud-Native Data Infrastructure
+# BHOOMI v1.1 — Indian EO Benchmark for Multi-GeoFM Evaluation, Cross-Modal SSL & Cloud-Native Data Infrastructure
 
 [![CI](https://github.com/human1sh/BHOOMI/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/BHOOMI/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
@@ -6,7 +6,7 @@
 [![STAC 1.0.0](https://img.shields.io/badge/STAC-1.0.0%20%2B%20COG%20%2B%20Zarr-023e8a.svg)](outputs/stac/catalog.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**BHOOMI** is a pure, zero-Cartosat-imagery **Indian EO benchmark & cloud-native data infrastructure** built on free ISRO archives across **5 contrasting Indian biomes** (`ResourceSat-2A LISS-3` 24 m + `LISS-4` on a `5.0 m` UTM product grid / `~5.8 m` native GSD + `EOS-04 MRS` 18 m C-band SAR + `CartoDEM` 30 m aligned to `ESA WorldCover 2021`). It evaluates **third-party open-weights GeoFMs** (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA+LoRA`) under strict **5-fold Leave-One-City-Out (`LOCO ≥ 135.1 km`)** splits, alongside a validated **`STAC 1.0.0` + `COG` + `Zarr v3` + lazy `Xarray`/`Dask`** layer, radiometrically normalized bi-temporal change detection (*SpotDiff*-style), and `int8` cross-city patch retrieval (*Lens*-style). *Note: “sovereign” refers to the free ISRO data and benchmark infrastructure, not model provenance. Self-supervised pretraining (`MAE`/`DINO`) and VLM evaluation are **not** part of `v1.0`.*
+**BHOOMI** is a pure, zero-Cartosat-imagery **Indian EO benchmark & cloud-native data infrastructure** built on free ISRO archives across **5 contrasting Indian biomes** (`ResourceSat-2A LISS-3` 24 m + `LISS-4` on a `5.0 m` UTM product grid / `~5.8 m` native GSD + `EOS-04 MRS` 18 m C-band SAR + `CartoDEM` 30 m aligned to `ESA WorldCover 2021`). It evaluates **third-party open-weights GeoFMs** (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA+LoRA`) under strict **5-fold Leave-One-City-Out (`LOCO ≥ 135.1 km`)** splits, includes a **leak-free `DOFA` SAR–optical contrastive InfoNCE SSL adaptation** experiment, a validated **`STAC 1.0.0` + `COG` + `Zarr v3` + lazy `Xarray`/`Dask`** layer, radiometrically normalized bi-temporal change detection (*SpotDiff*-style), and `int8` cross-city patch retrieval (*Lens*-style). *Note: “sovereign” refers to the free ISRO data and benchmark infrastructure, not model provenance. VLM evaluation is **not** part of `v1.1`.*
 
 - **Preprint Outline:** [docs/PAPER_OUTLINE_IGARSS.md](docs/PAPER_OUTLINE_IGARSS.md) (`arXiv` / `IGARSS 2027`)
 - **Colab T4 Flagship Notebook:** [notebooks/bhoomi_v1_flagship_colab_t4.ipynb](notebooks/bhoomi_v1_flagship_colab_t4.ipynb) *(pretrained `DOFA` retrieval + seasonal CD + optional `Prithvi-EO-2.0` row)*
@@ -41,15 +41,16 @@ Same strict 5-fold `LOCO ≥ 135 km` splits, `BalancedCEDiceLoss`, gated `CartoD
 | `DOFA` Frozen Probe | `0.1916` | `0.3303` | `0.2458` | `0.2675` | `0.3281` | `0.2726` | `0.4016` | `0.1378` | `0.2674` / `0.3498` |
 | `DOFA + LoRA r=8` | `0.2227` | `0.3384` | `0.2630` | `0.2907` | `0.3256` | `0.2881` | `0.4199` | `0.1220` | `0.2926` / `0.3440` |
 | `Prithvi-EO-2.0-300M` *(0-pad†)* | `0.3488` | **`0.3516`** | **`0.3278`** | **`0.3849`** | `0.3464` | `0.3519` | `0.4858` | **`0.0580`** | `0.2837` / `0.2832` |
-| **`Clay v1.5` Large** *(265/265)* | **`0.3802`** | `0.3403` | `0.3217` | `0.3789` | **`0.3894`** | **`0.3621`** | **`0.4987`** | `0.0656` | `0.2969` / `0.3232` |
+| `Clay v1.5` Large *(per-chip z)* | `0.3802` | `0.3403` | `0.3217` | `0.3789` | `0.3894` | `0.3621` | `0.4987` | `0.0656` | `0.2969` / `0.3232` |
+| **`Clay v1.5` Large** *(fold phys.††)* | `0.3567` | `0.3401` | **`0.3332`** | **`0.3954`** | **`0.4021`** | **`0.3655`** | **`0.4994`** | **`0.0391`** | `0.2874` / `0.3097` |
 
 ![BHOOMI Mini India Earth-Bench — 3 GeoFMs vs Classical & Edge](outputs/figures/28_multigeofm_earthbench.png)
 
-*†`Prithvi-EO-2.0-300M` (`293/294` keys loaded) zero-pads missing HLS `B02_Blue`/`B07_SWIR2`.* **Headline finding — every model wins a different regime:**
-- **Clear-sky `24 m` accuracy:** **`Clay v1.5` Large `#1`** (`0.3621 mIoU / 0.4987 mF1`, **`+3.50 pts` vs `RF`**); **`Prithvi-EO-2.0` `#2`** (`0.3519`, **`+2.48 pts` vs `RF`**).
-- **Uncertainty calibration:** **`Prithvi-EO-2.0` `#1`** (`ECE 0.0580`, **`2.1×` better** than `RF` `0.1246`), `Clay v1.5` `#2` (`0.0656`).
-- **100% monsoon cloud blackout (`m_opt == 0`):** **`FusionUNet` `#1`** (`0.3025` / `0.3579` water IoU), **`Clay v1.5` `#2`** (`0.2969` / `0.3232`), **`DOFA + LoRA` `#3`** (`0.2926` / `0.3440`).
-- **Zero-shot `24 m → 5.0 m` grid (`~5.8 m` native) 3-band `LISS-4` (no SWIR):** **`DOFA` dominates** (`DOFA Probe 0.3947 / water 0.741 / ECE 0.0764`; `DOFA + LoRA 0.3804 / water 0.749`) vs **`Clay v1.5` (`0.2298 / water 0.032 / ECE 0.1834`)** — fixed-channel `RF`/`FusionUNet` cannot run and `Prithvi` lacks 3 HLS bands.
+*†`Prithvi-EO-2.0-300M` (`293/294` keys loaded) zero-pads missing HLS `B02_Blue`/`B07_SWIR2`. ††`Clay v1.5` (`265/265` keys) with leak-free global physical scaling from `test_bengaluru`'s 4 training cities ([clay_loco_phys_eval.json](outputs/reports/clay_loco_phys_eval.json)).* **Headline finding — every model wins a different regime:**
+- **Clear-sky `24 m` accuracy:** **`Clay v1.5` (fold phys.) `#1`** (`0.3655 mIoU / 0.4994 mF1`, `pixel_acc 0.6863`, **`+3.84 pts` vs `RF`**); `Clay` z-score `#2` (`0.3621`); `Prithvi-EO-2.0` `#3` (`0.3519`).
+- **Uncertainty calibration:** **`Clay v1.5` (fold phys.) `#1`** (`ECE 0.0391`, **`3.2×` better** than `RF` `0.1246`, beating `Prithvi`'s `0.0580` by 33%!), `test_anantapur` hits **`ECE 0.0096`**.
+- **100% monsoon cloud blackout (`m_opt == 0`):** **`FusionUNet` `#1`** (`0.3025` / `0.3579` water IoU), `Clay v1.5` z-score `#2` (`0.2969` / `0.3232`), `DOFA + LoRA` `#3` (`0.2926` / `0.3440`).
+- **Zero-shot `24 m → 5.0 m` grid (`~5.8 m` native) 3-band `LISS-4` (no SWIR):** **`DOFA` dominates** (`DOFA Probe 0.3947 / water 0.741 / ECE 0.0764`; `DOFA + LoRA 0.3804 / water 0.749`). **Falsified hypothesis on `Clay`:** switching `Clay` from per-chip z-score (`0.2298 / water 0.032 / ECE 0.183`) to global fold physical scaling made `LISS-4` *worse* (`0.1609 / water 0.016 / ECE 0.285`), proving Clay's drop is genuine cross-sensor / missing-SWIR / `GSD=5.0` shift sensitivity rather than per-chip normalization.
 - **Modality ablation (`DOFA + LoRA`):** `liss3_only 0.2694` · `eos04_only 0.2636` · `liss3_eos04 0.2625` · **`liss3_eos04_dem 0.2881`** (`+2.56 pts` from gated `CartoDEM`).
 
 | 5-City LOCO mIoU & Calibration ECE | Label Efficiency & Monsoon Cloud Sweep |
@@ -57,6 +58,25 @@ Same strict 5-fold `LOCO ≥ 135 km` splits, `BalancedCEDiceLoss`, gated `CartoD
 | ![LOCO & ECE](outputs/figures/22_dofa_loco_lulc.png) | ![Cloud & Label Ablations](outputs/figures/23_dofa_cloud_and_label_ablation.png) |
 
 ![Qualitative 24 m Clear vs Cloud & 5 m LISS-4 Zero-Shot](outputs/figures/24_dofa_qualitative_and_liss4.png)
+
+---
+
+## 2b. `v1.1` Leak-Free SAR–Optical Contrastive SSL Adaptation (`DOFA` InfoNCE)
+
+Strictly per 5-fold `LOCO ≥ 135.1 km` split (zero test-city pixels and zero LULC labels during SSL), we adapted `DOFA` attention LoRA weights via symmetric CLIP/InfoNCE loss aligning unlabeled `LISS-3` (`4-band`) ↔ `EOS-04 MRS` (`2-band C-band SAR`) pairs (`12` SSL epochs, `16` FT epochs, `69.1 min` on T4; [dofa_ssl_loco_eval.json](outputs/reports/dofa_ssl_loco_eval.json)):
+
+- **Unseen-city cross-modal retrieval (5/5 folds up):** `O2S R@1` **`0.022 → 0.087` (`3.98×`)** · `O2S R@5` **`0.085 → 0.189` (`2.22×`)** · `S2O R@5` **`0.054 → 0.202` (`3.76×`; Jaipur `8.3×`)**.
+- **Controlled 3-way downstream comparison (identical splits, epochs & seed):**
+
+| Variant | Clear `mIoU` | `mF1` | `ECE` (pre) | `100%` Cloud `mIoU` | `LISS-4` `mIoU` / Water |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `dofa_frozen_probe` *(baseline)* | **`0.3222`** | **`0.4552`** | **`0.0738`** | `0.2820` | **`0.3273`** / `0.637` |
+| `dofa_ssl_probe` *(SSL LoRA frozen)* | `0.3123` | `0.4435` | `0.1114` | **`0.2917` (`+0.97`)** | `0.3199` / **`0.700` (`+6.3`)** |
+| `dofa_ssl_lora` *(SSL LoRA unfrozen)* | `0.2827` | `0.4097` | `0.1169` | `0.2299` | `0.3246` / `0.500` |
+
+![BHOOMI v1.1 — Clay Scaling & DOFA SAR-Optical SSL](outputs/figures/29_v11_clay_norm_and_dofa_ssl.png)
+
+*Honest tradeoff:* global chip-level InfoNCE strongly improves cross-modal alignment (`2.2–4.0×` retrieval), `100%`-cloud robustness (`+0.97 pts`, 4/5 folds up), and zero-shot `LISS-4` water IoU (`+6.3 pts`), while slightly softening dense clear-sky pixel boundaries (`-0.99 pts`) and increasing `ECE` (`0.074 → 0.111`). Unfreezing SSL LoRA at `5e-4` overfit Patna cloud (`0.122`).
 
 ---
 
@@ -89,9 +109,9 @@ Verified **`max_abs_err = 0.0`** parity across all 7 assets (`140/140` valid COG
 
 ## 5. Limitations & Next Research Milestones
 
-- **Scope (`v1.0`):** Multi-GeoFM *evaluation benchmark & cloud-native EO infrastructure* using third-party open-weights models (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA ViT-Base`). Self-supervised pretraining (`MAE`/`DINO`) and VLM evaluation are **not** included in `v1.0`.
-- **Cross-season & cross-sensor robustness:** Evaluate fixed physical scaling for `Clay v1.5` on 3-band `LISS-4` (currently `0.032` water IoU under per-chip z-scoring), and run `SpotDiff` on a pre- vs. post-monsoon `LISS-3 + EOS-04` pair with pretrained `DOFA_ViT_base`.
-- **Self-supervised adaptation:** Test spatially controlled SSL adaptation under the same `LOCO ≥ 135.1 km` splits (zero inter-city leakage).
+- **Scope (`v1.1`):** Multi-GeoFM *evaluation benchmark, leak-free SAR–optical contrastive SSL adaptation, & cloud-native EO infrastructure* using third-party open-weights models (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA ViT-Base`). **VLM evaluation** and dense patch-level SSL (`MAE`/`DINO`) are **not** included yet.
+- **Cross-season `SpotDiff` pair:** Run `scripts/run_bitemporal_cd.py` on a real pre- vs. post-monsoon `LISS-3 + EOS-04` pair with pretrained `DOFA_ViT_base` (replacing the 5-day Dec revisit `tiny` check).
+- **Dense SSL & LR warmup:** Replace global chip-pooled InfoNCE with patch-level/dense SAR–optical contrastive objectives and lower unfrozen LoRA LR to close the `-0.99 pt` clear-sky gap and stabilize `dofa_ssl_lora`.
 - **VLM semantic interpretation:** Evaluate any future vision-language interpretation separately from pixel-level segmentation metrics.
 
 ---
