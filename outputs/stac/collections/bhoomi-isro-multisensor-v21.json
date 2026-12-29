@@ -1,0 +1,191 @@
+{
+  "type": "Collection",
+  "stac_version": "1.0.0",
+  "id": "bhoomi-isro-multisensor-v21",
+  "title": "BHOOMI Sovereign Free ISRO Multi-Sensor GeoFM Benchmark Subset",
+  "description": "Co-registered ResourceSat-2A LISS-3 (24 m, 4-band), EOS-04 MRS C-band SAR (HH/HV dB), CartoDEM (30 m elevation/slope), and ESA WorldCover 2021 5-class macro-LULC chips packaged as Cloud-Optimized GeoTIFFs (COGs) with strict 5-fold LOCO metadata.",
+  "license": "MIT",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          75.27090668428475,
+          12.406662006347258,
+          85.99248203094474,
+          26.897352015490917
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-09T00:00:00Z",
+          "2026-12-14T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "gsd": [
+      24.0
+    ],
+    "sar:frequency_band": [
+      "C"
+    ],
+    "bhoomi:cities": [
+      "anantapur",
+      "bengaluru",
+      "jaipur",
+      "patna",
+      "vizianagaram"
+    ],
+    "bhoomi:optical_wavelengths_um": [
+      0.555,
+      0.65,
+      0.815,
+      1.625
+    ],
+    "bhoomi:sar_dofa_wavelength_token": [
+      3.75
+    ],
+    "bhoomi:total_source_chips": 1053,
+    "bhoomi:exported_subset_chips": 20
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "./bhoomi-isro-multisensor-v21.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "../items/anantapur_r03136_c01120.json",
+      "type": "application/geo+json",
+      "title": "anantapur_r03136_c01120"
+    },
+    {
+      "rel": "item",
+      "href": "../items/anantapur_r03360_c02240.json",
+      "type": "application/geo+json",
+      "title": "anantapur_r03360_c02240"
+    },
+    {
+      "rel": "item",
+      "href": "../items/anantapur_r01120_c03136.json",
+      "type": "application/geo+json",
+      "title": "anantapur_r01120_c03136"
+    },
+    {
+      "rel": "item",
+      "href": "../items/anantapur_r04256_c02688.json",
+      "type": "application/geo+json",
+      "title": "anantapur_r04256_c02688"
+    },
+    {
+      "rel": "item",
+      "href": "../items/bengaluru_r05376_c04032.json",
+      "type": "application/geo+json",
+      "title": "bengaluru_r05376_c04032"
+    },
+    {
+      "rel": "item",
+      "href": "../items/bengaluru_r05824_c02912.json",
+      "type": "application/geo+json",
+      "title": "bengaluru_r05824_c02912"
+    },
+    {
+      "rel": "item",
+      "href": "../items/bengaluru_r06720_c03136.json",
+      "type": "application/geo+json",
+      "title": "bengaluru_r06720_c03136"
+    },
+    {
+      "rel": "item",
+      "href": "../items/bengaluru_r05824_c01568.json",
+      "type": "application/geo+json",
+      "title": "bengaluru_r05824_c01568"
+    },
+    {
+      "rel": "item",
+      "href": "../items/jaipur_r00448_c04256.json",
+      "type": "application/geo+json",
+      "title": "jaipur_r00448_c04256"
+    },
+    {
+      "rel": "item",
+      "href": "../items/jaipur_r00672_c03136.json",
+      "type": "application/geo+json",
+      "title": "jaipur_r00672_c03136"
+    },
+    {
+      "rel": "item",
+      "href": "../items/jaipur_r03136_c03136.json",
+      "type": "application/geo+json",
+      "title": "jaipur_r03136_c03136"
+    },
+    {
+      "rel": "item",
+      "href": "../items/jaipur_r02016_c02240.json",
+      "type": "application/geo+json",
+      "title": "jaipur_r02016_c02240"
+    },
+    {
+      "rel": "item",
+      "href": "../items/patna_r02240_c04032.json",
+      "type": "application/geo+json",
+      "title": "patna_r02240_c04032"
+    },
+    {
+      "rel": "item",
+      "href": "../items/patna_r01792_c02016.json",
+      "type": "application/geo+json",
+      "title": "patna_r01792_c02016"
+    },
+    {
+      "rel": "item",
+      "href": "../items/patna_r00896_c03584.json",
+      "type": "application/geo+json",
+      "title": "patna_r00896_c03584"
+    },
+    {
+      "rel": "item",
+      "href": "../items/patna_r02464_c03360.json",
+      "type": "application/geo+json",
+      "title": "patna_r02464_c03360"
+    },
+    {
+      "rel": "item",
+      "href": "../items/vizianagaram_r00224_c05824.json",
+      "type": "application/geo+json",
+      "title": "vizianagaram_r00224_c05824"
+    },
+    {
+      "rel": "item",
+      "href": "../items/vizianagaram_r00224_c05376.json",
+      "type": "application/geo+json",
+      "title": "vizianagaram_r00224_c05376"
+    },
+    {
+      "rel": "item",
+      "href": "../items/vizianagaram_r01792_c06944.json",
+      "type": "application/geo+json",
+      "title": "vizianagaram_r01792_c06944"
+    },
+    {
+      "rel": "item",
+      "href": "../items/vizianagaram_r01568_c06048.json",
+      "type": "application/geo+json",
+      "title": "vizianagaram_r01568_c06048"
+    }
+  ]
+}

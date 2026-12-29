@@ -1,0 +1,61 @@
+# Raw and processed satellite imagery, archives, and geospatial caches
+/data/
+*.pdf
+*.zip
+*.tar.gz
+*.tif
+*.tiff
+*.npz
+*.zarr/
+*.shp
+*.dbf
+*.shx
+*.prj
+
+# Large binary outputs and trained weights (keep tracked JSON/PNG/STAC metadata)
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.bin
+weights/
+runs/
+outputs/models/
+outputs/stac/cogs/
+outputs/stac/store.zarr/
+outputs/predictions/
+outputs/runs/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
+
+# Local workflow notes
+HANDOFF.md
+SPEC*.md

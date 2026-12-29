@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "backend": "dofa",
+  "weights_loaded": true,
+  "dofa_preset": "vit_base",
+  "n_chips": 1053,
+  "embedding_dim": 768,
+  "extract_sec": 27.1,
+  "raw_int8": {
+    "strip_top_k": 0,
+    "cross_city_recall_at_1": 0.5726,
+    "cross_city_recall_at_5": 0.8509,
+    "water_rich_recall_at_5": 0.85,
+    "water_queries": 60,
+    "median_query_ms": 4.343,
+    "memory": {
+      "float32_bytes": 3234816,
+      "int8_bytes": 812916,
+      "compression_ratio": 3.979
+    }
+  },
+  "bias_stripped_int8": {
+    "strip_top_k": 1,
+    "cross_city_recall_at_1": 0.5708,
+    "cross_city_recall_at_5": 0.8462,
+    "water_rich_recall_at_5": 0.7167,
+    "water_queries": 60,
+    "median_query_ms": 2.296,
+    "memory": {
+      "float32_bytes": 3234816,
+      "int8_bytes": 812916,
+      "compression_ratio": 3.979
+    }
+  }
+}

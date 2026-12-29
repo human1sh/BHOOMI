@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.1",
+  "mode": "real_bitemporal_liss3_spotdiff",
+  "radiometric_matching": "robust_p5_p95_linear_gain_offset",
+  "caveat": "Same-season 5-day revisit (09 Dec -> 14 Dec 2026) over Vizianagaram path-overlap (p104 -> p105); validates multi-scale SpotDiff geometry, zero-change invariance, cross-orbit radiometric normalization, and short-baseline stability. Pre- vs. post-monsoon pairs can be swapped in via --t1-dir/--t2-dir.",
+  "model": {
+    "dofa_preset": "tiny",
+    "weights_loaded": false,
+    "checkpoint": null,
+    "load_info": null,
+    "window_sizes": [
+      64,
+      128
+    ],
+    "stride_ratio": 0.5
+  },
+  "scene_pair": {
+    "city": "vizianagaram",
+    "t1_scene": "RA309DEC2026051918010400060PSANSTUC00GTDF",
+    "t2_scene": "RA314DEC2026051989010500060PSANSTUC00GTDF",
+    "t1_date": "2026-12-09",
+    "t2_date": "2026-12-14",
+    "revisit_days": 5,
+    "crs": "PROJCS[\"WGS 84 / UTM zone 44N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",81],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32644\"]]",
+    "crop_shape": [
+      256,
+      256
+    ],
+    "crop_wgs84_bounds": [
+      83.8752,
+      18.5488,
+      83.93429,
+      18.60516
+    ],
+    "valid_fraction": 0.996048,
+    "pixel_size_m": 24.0
+  },
+  "metrics": {
+    "identity_self_diff_max": 5e-08,
+    "dofa_feat_diff_mean": 0.000302,
+    "dofa_feat_diff_p95": 0.000575,
+    "change_thresh": 0.15,
+    "flagged_change_fraction": 0.0,
+    "abs_delta_mndwi_raw_mean": 0.175249,
+    "abs_delta_mndwi_raw_p95": 0.414538,
+    "abs_delta_mndwi_mean": 0.134376,
+    "abs_delta_mndwi_p95": 0.417195,
+    "abs_delta_ndvi_raw_mean": 0.149164,
+    "abs_delta_ndvi_raw_p95": 0.245567,
+    "abs_delta_ndvi_mean": 0.049722,
+    "abs_delta_ndvi_p95": 0.145395
+  }
+}

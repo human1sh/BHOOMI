@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "catalog_path": "outputs/stac/catalog.json",
+  "exported_chips": 20,
+  "per_city": 4,
+  "tile_size": 128,
+  "zarr": {
+    "path": "outputs/stac/store.zarr",
+    "chips": 20,
+    "zarr_format": 3
+  },
+  "stac_validation": {
+    "valid": true,
+    "stac_version": "1.0.0",
+    "num_collections": 1,
+    "num_items": 20,
+    "cities": [
+      "anantapur",
+      "bengaluru",
+      "jaipur",
+      "patna",
+      "vizianagaram"
+    ],
+    "cog_assets_checked": 140,
+    "cog_assets_valid": 140,
+    "errors": []
+  },
+  "npz_parity": {
+    "parity_ok": true,
+    "lazy_dask_verified": true,
+    "items_checked": 20,
+    "max_abs_err": {
+      "dem_m": 0.0,
+      "lulc_mask": 0.0,
+      "opt_dn": 0.0,
+      "sar_db": 0.0,
+      "slope_deg": 0.0,
+      "valid_mask": 0.0,
+      "water_mask": 0.0
+    },
+    "mismatches": []
+  }
+}

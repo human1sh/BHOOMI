@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use BHOOMI in your research or cloud-native EO GeoFM workflows, please cite it as below."
+type: software
+title: "BHOOMI: Sovereign Free ISRO Multi-Sensor GeoFM & Cloud-Native EO"
+authors:
+  - family-names: Bhisikar
+    given-names: Himanshu Abhay
+    orcid: "https://orcid.org/0000-0001-9477-1057"
+repository-code: "https://github.com/human1sh/BHOOMI"
+license: MIT
+version: "1.0.0"
+keywords:
+  - Earth Observation
+  - Remote Sensing
+  - Geospatial Foundation Models
+  - DOFA
+  - LoRA
+  - ISRO
+  - ResourceSat-2A
+  - LISS-3
+  - LISS-4
+  - EOS-04 SAR
+  - CartoDEM
+  - STAC
+  - Cloud-Optimized GeoTIFF
+  - Xarray
+  - Dask
+  - Zarr
+  - Change Detection
+  - Patch Retrieval

@@ -1,0 +1,196 @@
+{
+  "type": "Feature",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+  ],
+  "id": "patna_r02240_c04032",
+  "collection": "bhoomi-isro-multisensor-v21",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          85.93867907220718,
+          25.26220530742887
+        ],
+        [
+          85.99248203094474,
+          25.26220530742887
+        ],
+        [
+          85.99248203094474,
+          25.311121005137093
+        ],
+        [
+          85.93867907220718,
+          25.311121005137093
+        ],
+        [
+          85.93867907220718,
+          25.26220530742887
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    85.93867907220718,
+    25.26220530742887,
+    85.99248203094474,
+    25.311121005137093
+  ],
+  "properties": {
+    "datetime": "2026-12-14T05:30:00Z",
+    "gsd": 24.0,
+    "proj:epsg": null,
+    "proj:shape": [
+      224,
+      224
+    ],
+    "proj:transform": [
+      24.0,
+      0.0,
+      393169.44308370305,
+      0.0,
+      -24.0,
+      2799780.0
+    ],
+    "sar:frequency_band": "C",
+    "sar:center_frequency": 5.405,
+    "eo:cloud_cover": 0.0,
+    "bhoomi:city": "patna",
+    "bhoomi:data_mode": "REAL_SOVEREIGN_FREE_ISRO_LISS3_EOS04_CARTODEM",
+    "bhoomi:valid_fraction": 1.0,
+    "bhoomi:cloud_fraction": 0.0,
+    "bhoomi:water_fraction": 0.7475286989795918,
+    "bhoomi:spatial_hash": "af2f85901bf1c724",
+    "bhoomi:spatial_block": [
+      1,
+      2
+    ],
+    "bhoomi:optical_wavelengths_um": [
+      0.555,
+      0.65,
+      0.815,
+      1.625
+    ],
+    "bhoomi:sar_dofa_wavelength_token": 3.75,
+    "bhoomi:loco_fold_splits": {
+      "test_anantapur": "train",
+      "test_bengaluru": "train",
+      "test_jaipur": "train",
+      "test_patna": "test",
+      "test_vizianagaram": "train"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collections/bhoomi-isro-multisensor-v21.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collections/bhoomi-isro-multisensor-v21.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "./patna_r02240_c04032.json",
+      "type": "application/geo+json"
+    }
+  ],
+  "assets": {
+    "optical": {
+      "href": "../cogs/patna/patna_r02240_c04032/optical.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "optical"
+      ],
+      "title": "ResourceSat-2A LISS-3 (G, R, NIR, SWIR) DN",
+      "eo:bands": [
+        {
+          "name": "G",
+          "center_wavelength": 0.555
+        },
+        {
+          "name": "R",
+          "center_wavelength": 0.65
+        },
+        {
+          "name": "NIR",
+          "center_wavelength": 0.815
+        },
+        {
+          "name": "SWIR",
+          "center_wavelength": 1.625
+        }
+      ]
+    },
+    "sar": {
+      "href": "../cogs/patna/patna_r02240_c04032/sar.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "sar"
+      ],
+      "title": "EOS-04 MRS C-band SAR (HH, HV) sigma0 dB",
+      "sar:polarizations": [
+        "HH",
+        "HV"
+      ]
+    },
+    "dem": {
+      "href": "../cogs/patna/patna_r02240_c04032/dem.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "elevation"
+      ],
+      "title": "CartoDEM 30m elevation (m, EGM96)"
+    },
+    "slope": {
+      "href": "../cogs/patna/patna_r02240_c04032/slope.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "terrain"
+      ],
+      "title": "CartoDEM derived slope (degrees)"
+    },
+    "valid_mask": {
+      "href": "../cogs/patna/patna_r02240_c04032/valid_mask.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "metadata",
+        "mask"
+      ],
+      "title": "Joint 3-sensor clear/valid pixel mask"
+    },
+    "lulc_mask": {
+      "href": "../cogs/patna/patna_r02240_c04032/lulc_mask.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "labels"
+      ],
+      "title": "ESA WorldCover 2021 5-class macro-LULC"
+    },
+    "water_mask": {
+      "href": "../cogs/patna/patna_r02240_c04032/water_mask.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "labels",
+        "water"
+      ],
+      "title": "MNDWI/NDVI reference water mask"
+    }
+  }
+}

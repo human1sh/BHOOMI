@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "model": "clay_v1_5_frozen_probe",
+  "source": "Colab T4 run summary extracted verbatim from /content/BHOOMI/outputs/reports/clay_loco_eval.json",
+  "encoder_info": {
+    "model_size": "large",
+    "patch_size": 8,
+    "embed_dim": 1024,
+    "loaded_keys": 265,
+    "missing_keys": 0
+  },
+  "elapsed_sec": 763.1,
+  "summary": {
+    "miou_mean": 0.36208,
+    "mf1_mean": 0.498706,
+    "pixel_accuracy_mean": 0.668855,
+    "ece_pre_mean": 0.065621,
+    "ece_post_mean": 0.082061,
+    "cloud_100_lulc_miou_mean": 0.296859,
+    "cloud_100_wc_water_iou_mean": 0.323172,
+    "cloud_100_mndwi_water_iou_mean": 0.146019,
+    "liss4_zeroshot_miou": 0.229836,
+    "liss4_zeroshot_water_iou": 0.031989
+  },
+  "fold_mious": {
+    "test_anantapur": 0.380184,
+    "test_bengaluru": 0.340324,
+    "test_jaipur": 0.321678,
+    "test_patna": 0.378854,
+    "test_vizianagaram": 0.389362
+  },
+  "fold_water_iou": {
+    "test_anantapur": 0.420054,
+    "test_bengaluru": 0.371905,
+    "test_jaipur": 0.26833,
+    "test_patna": 0.364138,
+    "test_vizianagaram": 0.330795
+  },
+  "liss4_zeroshot": {
+    "miou": 0.229836,
+    "mf1": 0.353129,
+    "pixel_accuracy": 0.493498,
+    "per_class": {
+      "tree": {
+        "iou": 0.230938,
+        "f1": 0.375223,
+        "precision": 0.370789,
+        "recall": 0.379765,
+        "support": 1303489
+      },
+      "shrub_grass_barren": {
+        "iou": 0.263381,
+        "f1": 0.416947,
+        "precision": 0.707177,
+        "recall": 0.295622,
+        "support": 2274776
+      },
+      "cropland": {
+        "iou": 0.45772,
+        "f1": 0.627995,
+        "precision": 0.528784,
+        "recall": 0.77303,
+        "support": 2209447
+      },
+      "builtup": {
+        "iou": 0.165153,
+        "f1": 0.283487,
+        "precision": 0.184782,
+        "recall": 0.608569,
+        "support": 149398
+      },
+      "water_wetland": {
+        "iou": 0.031989,
+        "f1": 0.061994,
+        "precision": 0.322088,
+        "recall": 0.034298,
+        "support": 79334
+      }
+    },
+    "calibration_pre": {
+      "ece": 0.183422,
+      "mce": 0.284946,
+      "brier": 0.684006,
+      "n_pixels": 375981
+    },
+    "n_test_chips": 120,
+    "gsd_m": 5.0,
+    "wavelengths_um": [
+      0.555,
+      0.65,
+      0.815
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "backend": "spectral_sar_dem",
+  "weights_loaded": false,
+  "dofa_preset": null,
+  "n_chips": 1053,
+  "embedding_dim": 68,
+  "extract_sec": 24.79,
+  "raw_int8": {
+    "strip_top_k": 0,
+    "cross_city_recall_at_1": 0.7569,
+    "cross_city_recall_at_5": 0.9269,
+    "water_rich_recall_at_5": 0.8167,
+    "water_queries": 60,
+    "median_query_ms": 0.229,
+    "memory": {
+      "float32_bytes": 286416,
+      "int8_bytes": 75816,
+      "compression_ratio": 3.778
+    }
+  },
+  "bias_stripped_int8": {
+    "strip_top_k": 1,
+    "cross_city_recall_at_1": 0.6686,
+    "cross_city_recall_at_5": 0.8462,
+    "water_rich_recall_at_5": 0.85,
+    "water_queries": 60,
+    "median_query_ms": 0.317,
+    "memory": {
+      "float32_bytes": 286416,
+      "int8_bytes": 75816,
+      "compression_ratio": 3.778
+    }
+  }
+}

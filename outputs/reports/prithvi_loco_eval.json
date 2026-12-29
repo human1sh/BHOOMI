@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "model": "prithvi_eo_2_0_300m_frozen_probe",
+  "source": "Colab T4 run summary extracted verbatim from /content/BHOOMI/outputs/reports/prithvi_loco_eval.json",
+  "encoder_info": {
+    "architecture": "prithvi_eo_v2_300",
+    "embed_dim": 1024,
+    "depth": 24,
+    "loaded_keys": 293,
+    "missing_keys": 1,
+    "missing_hls_bands": [
+      "B02_Blue",
+      "B07_SWIR2"
+    ]
+  },
+  "elapsed_sec": 687.8,
+  "summary": {
+    "miou_mean": 0.351885,
+    "mf1_mean": 0.485803,
+    "pixel_accuracy_mean": 0.671351,
+    "ece_pre_mean": 0.057967,
+    "ece_post_mean": 0.08135,
+    "cloud_100_lulc_miou_mean": 0.283733,
+    "cloud_100_wc_water_iou_mean": 0.283185,
+    "cloud_100_mndwi_water_iou_mean": 0.134565
+  },
+  "fold_mious": {
+    "test_anantapur": 0.348816,
+    "test_bengaluru": 0.351623,
+    "test_jaipur": 0.327756,
+    "test_patna": 0.384859,
+    "test_vizianagaram": 0.346371
+  },
+  "fold_water_iou": {
+    "test_anantapur": 0.353722,
+    "test_bengaluru": 0.380553,
+    "test_jaipur": 0.273961,
+    "test_patna": 0.402361,
+    "test_vizianagaram": 0.160272
+  }
+}

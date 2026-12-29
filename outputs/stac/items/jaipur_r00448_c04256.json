@@ -1,0 +1,196 @@
+{
+  "type": "Feature",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+  ],
+  "id": "jaipur_r00448_c04256",
+  "collection": "bhoomi-isro-multisensor-v21",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          75.75871171423216,
+          26.84851705757087
+        ],
+        [
+          75.81316673694616,
+          26.84851705757087
+        ],
+        [
+          75.81316673694616,
+          26.897352015490917
+        ],
+        [
+          75.75871171423216,
+          26.897352015490917
+        ],
+        [
+          75.75871171423216,
+          26.84851705757087
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    75.75871171423216,
+    26.84851705757087,
+    75.81316673694616,
+    26.897352015490917
+  ],
+  "properties": {
+    "datetime": "2026-12-12T05:30:00Z",
+    "gsd": 24.0,
+    "proj:epsg": null,
+    "proj:shape": [
+      224,
+      224
+    ],
+    "proj:transform": [
+      24.0,
+      0.0,
+      575377.443083703,
+      0.0,
+      -24.0,
+      2975292.0
+    ],
+    "sar:frequency_band": "C",
+    "sar:center_frequency": 5.405,
+    "eo:cloud_cover": 0.0,
+    "bhoomi:city": "jaipur",
+    "bhoomi:data_mode": "REAL_SOVEREIGN_FREE_ISRO_LISS3_EOS04_CARTODEM",
+    "bhoomi:valid_fraction": 1.0,
+    "bhoomi:cloud_fraction": 0.0,
+    "bhoomi:water_fraction": 0.8569236288265306,
+    "bhoomi:spatial_hash": "1fe663b475696c26",
+    "bhoomi:spatial_block": [
+      0,
+      2
+    ],
+    "bhoomi:optical_wavelengths_um": [
+      0.555,
+      0.65,
+      0.815,
+      1.625
+    ],
+    "bhoomi:sar_dofa_wavelength_token": 3.75,
+    "bhoomi:loco_fold_splits": {
+      "test_anantapur": "train",
+      "test_bengaluru": "train",
+      "test_jaipur": "test",
+      "test_patna": "train",
+      "test_vizianagaram": "train"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collections/bhoomi-isro-multisensor-v21.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collections/bhoomi-isro-multisensor-v21.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "./jaipur_r00448_c04256.json",
+      "type": "application/geo+json"
+    }
+  ],
+  "assets": {
+    "optical": {
+      "href": "../cogs/jaipur/jaipur_r00448_c04256/optical.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "optical"
+      ],
+      "title": "ResourceSat-2A LISS-3 (G, R, NIR, SWIR) DN",
+      "eo:bands": [
+        {
+          "name": "G",
+          "center_wavelength": 0.555
+        },
+        {
+          "name": "R",
+          "center_wavelength": 0.65
+        },
+        {
+          "name": "NIR",
+          "center_wavelength": 0.815
+        },
+        {
+          "name": "SWIR",
+          "center_wavelength": 1.625
+        }
+      ]
+    },
+    "sar": {
+      "href": "../cogs/jaipur/jaipur_r00448_c04256/sar.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "sar"
+      ],
+      "title": "EOS-04 MRS C-band SAR (HH, HV) sigma0 dB",
+      "sar:polarizations": [
+        "HH",
+        "HV"
+      ]
+    },
+    "dem": {
+      "href": "../cogs/jaipur/jaipur_r00448_c04256/dem.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "elevation"
+      ],
+      "title": "CartoDEM 30m elevation (m, EGM96)"
+    },
+    "slope": {
+      "href": "../cogs/jaipur/jaipur_r00448_c04256/slope.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data",
+        "terrain"
+      ],
+      "title": "CartoDEM derived slope (degrees)"
+    },
+    "valid_mask": {
+      "href": "../cogs/jaipur/jaipur_r00448_c04256/valid_mask.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "metadata",
+        "mask"
+      ],
+      "title": "Joint 3-sensor clear/valid pixel mask"
+    },
+    "lulc_mask": {
+      "href": "../cogs/jaipur/jaipur_r00448_c04256/lulc_mask.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "labels"
+      ],
+      "title": "ESA WorldCover 2021 5-class macro-LULC"
+    },
+    "water_mask": {
+      "href": "../cogs/jaipur/jaipur_r00448_c04256/water_mask.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "labels",
+        "water"
+      ],
+      "title": "MNDWI/NDVI reference water mask"
+    }
+  }
+}

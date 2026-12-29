@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "subset_chips": 20,
+  "formats": {
+    "npz": {
+      "disk_mb": 9.14,
+      "full_read_sec": 0.1815,
+      "chips_per_sec": 110.22,
+      "single_chip_ms_median": 3.86,
+      "peak_python_mb": 1.22
+    },
+    "stac_cog_dask": {
+      "disk_mb": 12.57,
+      "full_read_sec": 5.0989,
+      "chips_per_sec": 3.92,
+      "single_chip_ms_median": 54.26,
+      "peak_python_mb": 14.91,
+      "lazy_catalog_open_20_ms": 1125.37
+    },
+    "zarr_v3": {
+      "disk_mb": 10.69,
+      "full_read_sec": 1.3617,
+      "chips_per_sec": 14.69,
+      "single_chip_ms_median": 16.88,
+      "peak_python_mb": 24.71
+    }
+  },
+  "notes": {
+    "stac_single_chip_op": "lazy 112x112 optical tile read via rioxarray/dask (partial HTTP range-ready)",
+    "zarr_single_chip_op": "lazy 112x112 optical chunk read via xarray.open_zarr",
+    "npz_single_chip_op": "full 224x224 optical array read (NPZ cannot do partial spatial windowing)"
+  }
+}

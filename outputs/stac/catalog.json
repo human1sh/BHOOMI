@@ -1,0 +1,25 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.0.0",
+  "id": "bhoomi-eo-catalog",
+  "title": "BHOOMI Cloud-Native ISRO EO Catalog",
+  "description": "Portable STAC 1.0.0 catalog for the BHOOMI 5-city multi-sensor GeoFM benchmark.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "./catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "child",
+      "href": "./collections/bhoomi-isro-multisensor-v21.json",
+      "type": "application/json",
+      "title": "BHOOMI Sovereign Free ISRO Multi-Sensor GeoFM Benchmark Subset"
+    }
+  ]
+}
