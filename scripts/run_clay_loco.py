@@ -60,8 +60,72 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=5e-4)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--pool-to", type=int, default=14, help="Pool ViT-L/8 28x28 grid to 14x14 for compact RAM cache")
+    parser.add_argument(
+        "--norm-mode",
+        choices=("per_chip_zscore", "fixed_physical", "bengaluru_fold_physical"),
+        default="fixed_physical",
+        help="Optical normalization mode: original per-chip z-score vs fixed global physical scale vs Bengaluru train-fold stats (leak-free for Bengaluru LISS-3 & LISS-4).",
+    )
     parser.add_argument("--out-json", type=Path, default=Path("outputs/reports/clay_loco_eval.json"))
     return parser.parse_args()
+
+
+# Fixed physical reflectance-like stats for 8-bit ISRO LISS-3/4 [G, R, NIR, SWIR]
+# Derived from LISS-3 physical DN scale (opt / 255.0); preserves dark water vs bright soil across sensors.
+FIXED_LISS3_MEAN = np.array([0.3924, 0.3262, 0.6407, 0.4704], dtype=np.float32)
+FIXED_LISS3_STD = np.array([0.0973, 0.1137, 0.1686, 0.1896], dtype=np.float32)
+
+
+def _compute_band_stats(chips_meta: list[dict[str, Any]], npz_root: Path, n_bands: int = 4) -> tuple[np.ndarray, np.ndarray]:
+    """Compute leak-free global per-band mean/std over valid pixels (scaled by 1/255)."""
+    sums = np.zeros(n_bands, dtype=np.float64)
+    sq_sums = np.zeros(n_bands, dtype=np.float64)
+    counts = np.zeros(n_bands, dtype=np.float64)
+    for c in chips_meta:
+        with np.load(npz_root / c["npz_path"]) as rec:
+            vm = rec["valid_mask"] > 0
+            if not np.any(vm):
+                continue
+            opt = np.clip(np.nan_to_num(rec["opt_dn"].astype(np.float64), nan=0.0) / 255.0, 0.0, 1.0)
+            for b in range(n_bands):
+                vals = opt[b][vm]
+                sums[b] += vals.sum()
+                sq_sums[b] += (vals * vals).sum()
+                counts[b] += vals.size
+    mu = (sums / np.maximum(counts, 1.0)).astype(np.float32)
+    var = np.maximum(sq_sums / np.maximum(counts, 1.0) - mu.astype(np.float64) ** 2, 1e-6)
+    sd = np.maximum(np.sqrt(var).astype(np.float32), 0.03)
+    return mu, sd
+
+
+def _normalize_optical_chip(
+    opt_dn: np.ndarray,
+    vm: np.ndarray,
+    norm_mode: str,
+    band_mean: np.ndarray | None = None,
+    band_std: np.ndarray | None = None,
+) -> np.ndarray:
+    """Normalize an optical chip (C, H, W) under the selected normalization mode."""
+    opt = np.nan_to_num(opt_dn.astype(np.float32), nan=0.0)
+    n_b = opt.shape[0]
+    if norm_mode == "per_chip_zscore":
+        x = np.where(vm[None, :, :], np.clip(opt / 1000.0, 0.0, 3.0), 0.0).astype(np.float32)
+        mu = np.array([x[b][vm].mean() if np.any(vm) else 0.0 for b in range(n_b)], dtype=np.float32)[:, None, None]
+        sd = np.array([max(float(x[b][vm].std()), 0.05) if np.any(vm) else 1.0 for b in range(n_b)], dtype=np.float32)[:, None, None]
+        return np.where(vm[None, :, :], np.clip((x - mu) / sd, -4.0, 4.0), 0.0).astype(np.float32)
+    # Physical scaling modes preserve absolute dark-water vs bright-land reflectance contrast across chips & sensors
+    x = np.clip(opt / 255.0, 0.0, 1.0)
+    if norm_mode == "fixed_physical":
+        mu = FIXED_LISS3_MEAN[:n_b, None, None]
+        sd = FIXED_LISS3_STD[:n_b, None, None]
+    elif norm_mode == "bengaluru_fold_physical":
+        if band_mean is None or band_std is None:
+            raise ValueError("band_mean and band_std are required for norm_mode='bengaluru_fold_physical'")
+        mu = band_mean[:n_b, None, None]
+        sd = band_std[:n_b, None, None]
+    else:
+        raise ValueError(f"Unknown norm_mode: {norm_mode}")
+    return np.where(vm[None, :, :], np.clip((x - mu) / sd, -4.0, 4.0), 0.0).astype(np.float32)
 
 
 def _ensure_clay_metadata_yaml(path: Path = Path("/tmp/clay_meta.yaml")) -> Path:
@@ -148,6 +212,9 @@ def _extract_clay_cache(
     batch_size: int = 8,
     zero_optical: bool = False,
     is_liss4: bool = False,
+    norm_mode: str = "fixed_physical",
+    band_mean: np.ndarray | None = None,
+    band_std: np.ndarray | None = None,
 ) -> torch.Tensor:
     xs, times, lls = [], [], []
     for c in chips_meta:
@@ -156,11 +223,9 @@ def _extract_clay_cache(
             if zero_optical:
                 x = np.zeros((len(wavelengths_um), vm.shape[0], vm.shape[1]), dtype=np.float32)
             else:
-                opt = np.nan_to_num(rec["opt_dn"].astype(np.float32), nan=0.0)
-                x = np.where(vm[None, :, :], np.clip(opt / 1000.0, 0.0, 3.0), 0.0).astype(np.float32)
-                mu = np.array([x[b][vm].mean() if np.any(vm) else 0.0 for b in range(x.shape[0])], dtype=np.float32)[:, None, None]
-                sd = np.array([max(float(x[b][vm].std()), 0.05) if np.any(vm) else 1.0 for b in range(x.shape[0])], dtype=np.float32)[:, None, None]
-                x = np.where(vm[None, :, :], np.clip((x - mu) / sd, -4.0, 4.0), 0.0).astype(np.float32)
+                x = _normalize_optical_chip(
+                    rec["opt_dn"], vm, norm_mode=norm_mode, band_mean=band_mean, band_std=band_std
+                )
         lon, lat = c.get("centroid_wgs84", [77.5, 13.0])
         t4, ll4 = _build_clay_meta(float(lat), float(lon), gsd_m)
         xs.append(x)
@@ -259,12 +324,46 @@ def main() -> int:
     encoder, enc_info = _load_clay_encoder(args.clay_ckpt, device)
     print("Encoder info:", json.dumps(enc_info))
 
-    print(f"Caching frozen Clay v1.5 features for {len(chips)} LISS-3 chips (24 m, 4-band)...")
+    band_mean: np.ndarray | None = None
+    band_std: np.ndarray | None = None
+    norm_stats_meta: dict[str, Any] = {"mode": args.norm_mode}
+    if args.norm_mode == "bengaluru_fold_physical":
+        tr_ids = set(manifest["folds"]["test_bengaluru"]["train_ids"])
+        tr_chips = [c for c in chips if c["chip_id"] in tr_ids]
+        band_mean, band_std = _compute_band_stats(tr_chips, npz_root, n_bands=4)
+        norm_stats_meta["mean_01"] = [round(float(v), 5) for v in band_mean]
+        norm_stats_meta["std_01"] = [round(float(v), 5) for v in band_std]
+        norm_stats_meta["source"] = "test_bengaluru train_ids only (4 cities, zero Bengaluru pixels)"
+    elif args.norm_mode == "fixed_physical":
+        norm_stats_meta["mean_01"] = [round(float(v), 5) for v in FIXED_LISS3_MEAN]
+        norm_stats_meta["std_01"] = [round(float(v), 5) for v in FIXED_LISS3_STD]
+    print("Normalization:", json.dumps(norm_stats_meta))
+
+    print(f"Caching frozen Clay v1.5 features for {len(chips)} LISS-3 chips (24 m, 4-band, norm={args.norm_mode})...")
     feat_clear = _extract_clay_cache(
-        encoder, chips, npz_root, list(LISS3_WAVELENGTHS_UM), gsd_m=24.0, device=device, pool_to=args.pool_to
+        encoder,
+        chips,
+        npz_root,
+        list(LISS3_WAVELENGTHS_UM),
+        gsd_m=24.0,
+        device=device,
+        pool_to=args.pool_to,
+        norm_mode=args.norm_mode,
+        band_mean=band_mean,
+        band_std=band_std,
     )
     feat_zero = _extract_clay_cache(
-        encoder, chips[:1], npz_root, list(LISS3_WAVELENGTHS_UM), gsd_m=24.0, device=device, pool_to=args.pool_to, zero_optical=True
+        encoder,
+        chips[:1],
+        npz_root,
+        list(LISS3_WAVELENGTHS_UM),
+        gsd_m=24.0,
+        device=device,
+        pool_to=args.pool_to,
+        zero_optical=True,
+        norm_mode=args.norm_mode,
+        band_mean=band_mean,
+        band_std=band_std,
     )[0]
 
     has_liss4 = args.liss4_manifest.exists()
@@ -272,9 +371,19 @@ def main() -> int:
     if has_liss4:
         l4_m = json.loads(args.liss4_manifest.read_text(encoding="utf-8"))
         l4_root = args.liss4_manifest.resolve().parent
-        print(f"Caching frozen Clay v1.5 features for {len(l4_m['chips'])} LISS-4 chips (5.0 m, 3-band, native)...")
+        print(f"Caching frozen Clay v1.5 features for {len(l4_m['chips'])} LISS-4 chips (5.0 m grid, 3-band, norm={args.norm_mode})...")
         l4_feat = _extract_clay_cache(
-            encoder, l4_m["chips"], l4_root, list(LISS4_WAVELENGTHS_UM), gsd_m=5.0, device=device, pool_to=args.pool_to, is_liss4=True
+            encoder,
+            l4_m["chips"],
+            l4_root,
+            list(LISS4_WAVELENGTHS_UM),
+            gsd_m=5.0,
+            device=device,
+            pool_to=args.pool_to,
+            is_liss4=True,
+            norm_mode=args.norm_mode,
+            band_mean=band_mean,
+            band_std=band_std,
         )
         l4_aux, l4_tgt, _, l4_valid = _pack_aux_and_targets(l4_m["chips"], l4_root, is_liss4=True)
 
@@ -405,8 +514,9 @@ def main() -> int:
         "liss4_zeroshot_water_iou": liss4_zeroshot["per_class"]["water_wetland"]["iou"] if liss4_zeroshot else None,
     }
     report = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "model": "clay_v1_5_frozen_probe",
+        "normalization": norm_stats_meta,
         "encoder_info": enc_info,
         "elapsed_sec": round(time.perf_counter() - t0, 1),
         "folds": fold_results,
