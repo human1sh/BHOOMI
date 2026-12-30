@@ -1,6 +1,7 @@
 # BHOOMI v1.2 — Indian EO Benchmark for Multi-GeoFM Evaluation, Cross-Modal SSL & Cloud-Native Data Infrastructure
 
 [![CI](https://github.com/human1sh/BHOOMI/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/BHOOMI/actions/workflows/ci.yml)
+[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-BHOOMI--India--EO--Bench-ffd21e.svg)](https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-ee4c2c.svg)](https://pytorch.org/)
 [![STAC 1.0.0](https://img.shields.io/badge/STAC-1.0.0%20%2B%20COG%20%2B%20Zarr-023e8a.svg)](outputs/stac/catalog.json)
@@ -8,6 +9,7 @@
 
 **BHOOMI** is a pure, zero-Cartosat-imagery **Indian EO benchmark & cloud-native data infrastructure** built on free ISRO archives across **5 contrasting Indian biomes** (`ResourceSat-2A LISS-3` 24 m + `LISS-4` on a `5.0 m` UTM product grid / `~5.8 m` native GSD + `EOS-04 MRS` 18 m C-band SAR + `CartoDEM` 30 m aligned to `ESA WorldCover 2021`). It evaluates **third-party open-weights GeoFMs** (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA+LoRA`) under strict **5-fold Leave-One-City-Out (`LOCO ≥ 135.1 km`)** splits, includes a **leak-free `DOFA` SAR–optical contrastive InfoNCE SSL adaptation** experiment, a validated **`STAC 1.0.0` + `COG` + `Zarr v3` + lazy `Xarray`/`Dask`** layer, radiometrically normalized bi-temporal change detection (*SpotDiff*-style), and `int8` cross-city patch retrieval (*Lens*-style). *Note: “sovereign” refers to the free ISRO data and benchmark infrastructure, not model provenance. VLM evaluation is **not** part of `v1.1`.*
 
+- **Hugging Face Benchmark Dataset:** [human1sh/BHOOMI-India-EO-Bench](https://huggingface.co/datasets/human1sh/BHOOMI-India-EO-Bench) *(Parquet leaderboard + 1,053 LISS-3/EOS-04 & 120 LISS-4 zero-shot chip manifests + STAC 1.0.0 catalog + verified reports, loadable via `datasets.load_dataset`)*
 - **Preprint Outline:** [docs/PAPER_OUTLINE_IGARSS.md](docs/PAPER_OUTLINE_IGARSS.md) (`arXiv` / `IGARSS 2027`)
 - **Colab T4 Flagship Notebook:** [notebooks/bhoomi_v1_flagship_colab_t4.ipynb](notebooks/bhoomi_v1_flagship_colab_t4.ipynb) *(pretrained `DOFA` retrieval + seasonal CD + optional `Prithvi-EO-2.0` row)*
 
