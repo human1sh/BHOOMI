@@ -1,4 +1,4 @@
-# BHOOMI v1.1 — Indian EO Benchmark for Multi-GeoFM Evaluation, Cross-Modal SSL & Cloud-Native Data Infrastructure
+# BHOOMI v1.2 — Indian EO Benchmark for Multi-GeoFM Evaluation, Cross-Modal SSL & Cloud-Native Data Infrastructure
 
 [![CI](https://github.com/human1sh/BHOOMI/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/BHOOMI/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
@@ -32,7 +32,7 @@ Non-overlapping `224×224` UTM chips with `3×3` intra-city spatial blocks, nest
 
 ## 2. Verified 5-Fold `LOCO` Multi-GeoFM Benchmark ("Mini India Earth-Bench")
 
-Same strict 5-fold `LOCO ≥ 135 km` splits, `BalancedCEDiceLoss`, gated `CartoDEM` fusion, and `100%` monsoon cloud-blackout sweep across classical, edge, and **3 GeoFMs** ([dofa_geofm_eval.json](outputs/reports/dofa_geofm_eval.json), [prithvi_loco_eval.json](outputs/reports/prithvi_loco_eval.json), [clay_loco_eval.json](outputs/reports/clay_loco_eval.json)):
+Same strict 5-fold `LOCO ≥ 135 km` splits across **5 imbalanced LULC classes** (`Tree`, `Shrub/Barren`, `Cropland`, `Built-Up`, `Water/Wetland`; uniform chance `0.200` with a 5-year `WorldCover 2021 → 2026` label-drift ceiling), `BalancedCEDiceLoss`, gated `CartoDEM` fusion, and `100%` monsoon cloud-blackout sweep across classical, edge, and **3 GeoFMs** ([dofa_geofm_eval.json](outputs/reports/dofa_geofm_eval.json), [prithvi_loco_eval.json](outputs/reports/prithvi_loco_eval.json), [clay_loco_eval.json](outputs/reports/clay_loco_eval.json)):
 
 | Model | Anantapur | Bengaluru | Jaipur | Patna | Vizianagaram | **Mean `mIoU`↑** | **Mean `mF1`↑** | **`ECE`↓** | `100%` Cloud `mIoU` / Water |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -107,7 +107,7 @@ Verified **`max_abs_err = 0.0`** parity across all 7 assets (`140/140` valid COG
 
 ---
 
-## 4b. `v1.2` Cloud-Scale Data Engineering, Disaster/Yield Probes & RS Physics QA
+## 4b. `v1.2` Cloud-Native Data Engineering (Local Benchmarks), Disaster/Yield Probes & RS Physics QA
 
 Measured on the same real `1,053`-chip, `5`-fold `LOCO ≥ 135.1 km` ISRO archive (`pytest -q`: **38/38 passed** offline):
 
@@ -121,7 +121,7 @@ Measured on the same real `1,053`-chip, `5`-fold `LOCO ≥ 135.1 km` ISRO archiv
 
 ## 5. Limitations & Next Research Milestones
 
-- **Scope (`v1.1`):** Multi-GeoFM *evaluation benchmark, leak-free SAR–optical contrastive SSL adaptation, & cloud-native EO infrastructure* using third-party open-weights models (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA ViT-Base`). **VLM evaluation** and dense patch-level SSL (`MAE`/`DINO`) are **not** included yet.
+- **Scope (`v1.2`):** Multi-GeoFM *evaluation benchmark, leak-free SAR–optical contrastive SSL adaptation, & cloud-native EO infrastructure (benchmarked locally on 1,053 chips)* using third-party open-weights models (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA ViT-Base`). **VLM evaluation** and dense patch-level SSL (`MAE`/`DINO`) are **not** included yet.
 - **Cross-season `SpotDiff` pair:** Run `scripts/run_bitemporal_cd.py` on a real pre- vs. post-monsoon `LISS-3 + EOS-04` pair with pretrained `DOFA_ViT_base` (replacing the 5-day Dec revisit `tiny` check).
 - **Dense SSL & LR warmup:** Replace global chip-pooled InfoNCE with patch-level/dense SAR–optical contrastive objectives and lower unfrozen LoRA LR to close the `-0.99 pt` clear-sky gap and stabilize `dofa_ssl_lora`.
 - **VLM semantic interpretation:** Evaluate any future vision-language interpretation separately from pixel-level segmentation metrics.
