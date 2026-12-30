@@ -172,3 +172,57 @@ def fuse_bitemporal_change_scores(
         "score_mean": float(np.mean(fused)),
         "score_p95": float(np.percentile(fused, 95.0)),
     }
+
+
+def evaluate_binary_inundation_metrics(
+    probs: np.ndarray,
+    targets: np.ndarray,
+    valid_mask: np.ndarray | None = None,
+    threshold: float = 0.5,
+    pixel_size_m: float = 24.0,
+    n_ece_bins: int = 10,
+) -> dict[str, float]:
+    """Compute binary inundation / flood-mapping metrics including IoU, F1, FA/km², and ECE."""
+    p = np.asarray(probs, dtype=np.float64).ravel()
+    y = (np.asarray(targets, dtype=np.int64).ravel() > 0).astype(np.int64)
+    if valid_mask is None:
+        mask = np.isfinite(p)
+    else:
+        mask = np.asarray(valid_mask, dtype=bool).ravel() & np.isfinite(p)
+
+    p = np.clip(p[mask], 0.0, 1.0)
+    y = y[mask]
+    if p.size == 0:
+        return {"iou": 0.0, "f1": 0.0, "precision": 0.0, "recall": 0.0, "fa_per_km2": 0.0, "ece": 0.0}
+
+    pred = (p >= float(threshold)).astype(np.int64)
+    tp = int(np.sum((pred == 1) & (y == 1)))
+    fp = int(np.sum((pred == 1) & (y == 0)))
+    fn = int(np.sum((pred == 0) & (y == 1)))
+
+    iou = tp / max(tp + fp + fn, 1)
+    prec = tp / max(tp + fp, 1)
+    rec = tp / max(tp + fn, 1)
+    f1 = (2.0 * tp) / max(2 * tp + fp + fn, 1)
+    area_km2 = max(p.size * (float(pixel_size_m) ** 2) / 1e6, 1e-9)
+    fa_per_km2 = fp / area_km2
+
+    # Binary Expected Calibration Error (ECE)
+    bins = np.linspace(0.0, 1.0, int(n_ece_bins) + 1)
+    ece = 0.0
+    for i in range(int(n_ece_bins)):
+        lo, hi = bins[i], bins[i + 1]
+        in_bin = (p >= lo) & (p <= hi if i == int(n_ece_bins) - 1 else p < hi)
+        if np.any(in_bin):
+            ece += (float(np.sum(in_bin)) / p.size) * abs(float(np.mean(y[in_bin])) - float(np.mean(p[in_bin])))
+
+    return {
+        "iou": float(iou),
+        "f1": float(f1),
+        "precision": float(prec),
+        "recall": float(rec),
+        "fa_per_km2": float(fa_per_km2),
+        "ece": float(ece),
+        "pos_pixels": int(np.sum(y)),
+        "valid_pixels": int(p.size),
+    }

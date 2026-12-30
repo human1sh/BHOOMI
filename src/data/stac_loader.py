@@ -8,7 +8,10 @@ parity against ``src.data.geofm_dataset.load_chip_npz``.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import math
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -374,4 +377,268 @@ def load_stac_batch_for_dofa(
         "m_opt": torch.from_numpy(np.stack(m_opts, axis=0)).float(),
         "targets": torch.from_numpy(np.stack(targets, axis=0)).long(),
         "wavelengths_um": wavelengths or [],
+    }
+
+
+# ---------------------------------------------------------------------------
+# v1.2 Cloud-Scale Primitives: SHA-256 Manifest, Sharded IterableDataset,
+# and Local dask.distributed Execution
+# ---------------------------------------------------------------------------
+
+
+def _sha256_file(path: Path, chunk_bytes: int = 1 << 20) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while True:
+            buf = f.read(chunk_bytes)
+            if not buf:
+                break
+            h.update(buf)
+    return h.hexdigest()
+
+
+def build_dataset_manifest(
+    catalog_path: Path,
+    out_path: Path | None = None,
+    schema_tag: str = "bhoomi-stac-v1.2",
+    extra_meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build a deterministic SHA-256 content-hash manifest for reproducible EO dataset versioning."""
+    cat_path = Path(catalog_path).resolve()
+    cat_root = cat_path.parent
+    items = list_stac_items(cat_path)
+    items.sort(key=lambda d: str(d.get("id", "")))
+
+    entries: list[dict[str, Any]] = []
+    agg = hashlib.sha256()
+    cat_sha = _sha256_file(cat_path)
+    agg.update(f"catalog:{cat_sha}\n".encode("utf-8"))
+
+    for item in items:
+        ip = Path(item["_item_path"]).resolve()
+        item_sha = _sha256_file(ip)
+        asset_hashes: dict[str, str] = {}
+        for name in sorted(item.get("assets", {}).keys()):
+            href = item["assets"][name].get("href", "")
+            if not href or str(href).startswith(("http://", "https://")):
+                continue
+            ap = (ip.parent / href).resolve()
+            if ap.exists() and ap.is_file():
+                ah = _sha256_file(ap)
+                rel = str(ap.relative_to(cat_root)) if ap.is_relative_to(cat_root) else str(ap)
+                asset_hashes[name] = ah
+                agg.update(f"{item['id']}:{name}:{ah}\n".encode("utf-8"))
+        entries.append(
+            {
+                "id": item["id"],
+                "city": item.get("properties", {}).get("bhoomi:city"),
+                "item_rel": str(ip.relative_to(cat_root)) if ip.is_relative_to(cat_root) else str(ip),
+                "item_sha256": item_sha,
+                "assets_sha256": asset_hashes,
+            }
+        )
+
+    manifest: dict[str, Any] = {
+        "schema_tag": schema_tag,
+        "version_id": agg.hexdigest()[:16],
+        "dataset_sha256": agg.hexdigest(),
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "catalog_file": cat_path.name,
+        "catalog_sha256": cat_sha,
+        "num_items": len(entries),
+        "items": entries,
+    }
+    if extra_meta:
+        manifest["metadata"] = extra_meta
+
+    if out_path is not None:
+        op = Path(out_path)
+        op.parent.mkdir(parents=True, exist_ok=True)
+        op.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def verify_dataset_manifest(manifest_path: Path) -> dict[str, Any]:
+    """Verify SHA-256 content integrity of a STAC dataset version manifest."""
+    mp = Path(manifest_path).resolve()
+    cat_root = mp.parent
+    manifest = json.loads(mp.read_text(encoding="utf-8"))
+    errors: list[str] = []
+
+    cat_path = cat_root / manifest["catalog_file"]
+    if not cat_path.exists():
+        return {"valid": False, "version_id": manifest.get("version_id"), "errors": [f"Missing catalog: {cat_path}"]}
+    cat_sha = _sha256_file(cat_path)
+    if cat_sha != manifest.get("catalog_sha256"):
+        errors.append("catalog.json SHA-256 mismatch")
+
+    agg = hashlib.sha256()
+    agg.update(f"catalog:{cat_sha}\n".encode("utf-8"))
+    checked_assets = 0
+
+    for entry in manifest.get("items", []):
+        ip = cat_root / entry["item_rel"]
+        if not ip.exists():
+            errors.append(f"Missing item file: {entry['item_rel']}")
+            continue
+        if _sha256_file(ip) != entry.get("item_sha256"):
+            errors.append(f"Item SHA-256 mismatch: {entry['id']}")
+        item = json.loads(ip.read_text(encoding="utf-8"))
+        for name, expected_sha in sorted(entry.get("assets_sha256", {}).items()):
+            href = item.get("assets", {}).get(name, {}).get("href", "")
+            ap = (ip.parent / href).resolve()
+            if not ap.exists():
+                errors.append(f"Missing asset {entry['id']}.{name}: {ap}")
+                continue
+            actual_sha = _sha256_file(ap)
+            checked_assets += 1
+            if actual_sha != expected_sha:
+                errors.append(f"Asset SHA-256 mismatch: {entry['id']}.{name}")
+            agg.update(f"{entry['id']}:{name}:{actual_sha}\n".encode("utf-8"))
+
+    if agg.hexdigest() != manifest.get("dataset_sha256"):
+        errors.append("Aggregate dataset_sha256 mismatch")
+
+    return {
+        "valid": len(errors) == 0,
+        "version_id": manifest.get("version_id"),
+        "num_items": len(manifest.get("items", [])),
+        "checked_assets": checked_assets,
+        "errors": errors,
+    }
+
+
+def _make_stac_shard_dataset_class() -> type:
+    import torch
+    from torch.utils.data import IterableDataset, get_worker_info
+
+    class STACShardIterableDataset(IterableDataset):
+        """Sharded lazy STAC/COG/Dask -> PyTorch tensor stream (WebDataset-style)."""
+
+        def __init__(
+            self,
+            item_paths: Sequence[Path],
+            opt_scale: float = 1000.0,
+            shuffle: bool = False,
+            seed: int = 42,
+            chunks: dict[str, int] | None = None,
+        ) -> None:
+            super().__init__()
+            self.item_paths = [Path(p) for p in item_paths]
+            self.opt_scale = float(opt_scale)
+            self.shuffle = bool(shuffle)
+            self.seed = int(seed)
+            self.chunks = chunks
+            self.epoch = 0
+
+        def set_epoch(self, epoch: int) -> None:
+            self.epoch = int(epoch)
+
+        def _shard_paths(self) -> list[Path]:
+            paths = list(self.item_paths)
+            if self.shuffle:
+                rng = np.random.default_rng(self.seed + self.epoch)
+                order = rng.permutation(len(paths))
+                paths = [paths[int(i)] for i in order]
+            info = get_worker_info()
+            if info is None:
+                return paths
+            per_worker = int(math.ceil(len(paths) / float(info.num_workers)))
+            start = info.id * per_worker
+            end = min(start + per_worker, len(paths))
+            return paths[start:end]
+
+        def __iter__(self):
+            for ip in self._shard_paths():
+                ds = open_item_lazy(ip, chunks=self.chunks)
+                try:
+                    opt_raw = ds["optical"].compute().to_numpy().astype(np.float32)
+                    sar_raw = ds["sar"].compute().to_numpy().astype(np.float32)
+                    dem = np.nan_to_num(ds["dem"].compute().to_numpy().astype(np.float32), nan=0.0)
+                    slope = np.nan_to_num(ds["slope"].compute().to_numpy().astype(np.float32), nan=0.0)
+                    valid = (ds["valid_mask"].compute().to_numpy() > 0).astype(np.float32)
+                    lulc = ds["lulc_mask"].compute().to_numpy() if "lulc_mask" in ds.data_vars else None
+                    item_id = str(ds.attrs.get("item_id", ip.stem))
+                finally:
+                    ds.close()
+
+                opt = np.clip(opt_raw / self.opt_scale, 0.0, 2.0)
+                sar = np.clip((sar_raw + 28.0) / 28.0, 0.0, 1.0)
+                tgt = (lulc.astype(np.int64) - 1) if lulc is not None else np.full(valid.shape, -1, dtype=np.int64)
+                tgt = np.where((valid > 0.5) & (tgt >= 0), tgt, -1)
+
+                yield {
+                    "id": item_id,
+                    "x": torch.from_numpy(np.concatenate([opt, sar], axis=0)).float(),
+                    "dem": torch.from_numpy(np.stack([dem, slope], axis=0)).float(),
+                    "m_opt": torch.from_numpy(valid[None, :, :]).float(),
+                    "target": torch.from_numpy(tgt).long(),
+                }
+
+    return STACShardIterableDataset
+
+
+def make_stac_shard_dataset(
+    item_paths: Sequence[Path],
+    opt_scale: float = 1000.0,
+    shuffle: bool = False,
+    seed: int = 42,
+    chunks: dict[str, int] | None = None,
+):
+    """Instantiate a sharded lazy STAC/COG/Dask PyTorch ``IterableDataset``."""
+    cls = _make_stac_shard_dataset_class()
+    return cls(item_paths=item_paths, opt_scale=opt_scale, shuffle=shuffle, seed=seed, chunks=chunks)
+
+
+def run_dask_distributed_read(
+    item_paths: Sequence[Path],
+    n_workers: int = 2,
+    threads_per_worker: int = 1,
+    assets: Sequence[str] = ("optical", "sar", "dem"),
+) -> dict[str, Any]:
+    """Execute parallel lazy COG reads on a local ``dask.distributed`` cluster."""
+    import time
+
+    from dask import delayed
+    from dask.distributed import Client, LocalCluster
+
+    @delayed
+    def _read_checksum(ip_str: str) -> tuple[int, float]:
+        ds = open_item_lazy(Path(ip_str), assets=assets)
+        try:
+            total_px = 0
+            mean_sum = 0.0
+            for a in assets:
+                if a in ds.data_vars:
+                    arr = ds[a].compute().to_numpy()
+                    total_px += int(arr.size)
+                    mean_sum += float(np.nanmean(arr))
+            return total_px, mean_sum
+        finally:
+            ds.close()
+
+    tasks = [_read_checksum(str(Path(p).resolve())) for p in item_paths]
+    t0 = time.perf_counter()
+    with LocalCluster(
+        n_workers=int(n_workers),
+        threads_per_worker=int(threads_per_worker),
+        processes=False,
+        dashboard_address=None,
+    ) as cluster, Client(cluster) as client:
+        t_exec0 = time.perf_counter()
+        results = client.compute(tasks, sync=True)
+        exec_sec = time.perf_counter() - t_exec0
+    total_sec = time.perf_counter() - t0
+
+    total_px = sum(r[0] for r in results)
+    n_items = len(results)
+    return {
+        "n_items": n_items,
+        "n_workers": int(n_workers),
+        "threads_per_worker": int(threads_per_worker),
+        "assets": list(assets),
+        "total_elements": int(total_px),
+        "cluster_exec_sec": round(exec_sec, 4),
+        "total_with_startup_sec": round(total_sec, 4),
+        "chips_per_sec_exec": round(n_items / max(exec_sec, 1e-6), 2),
     }

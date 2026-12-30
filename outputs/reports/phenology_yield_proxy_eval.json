@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.2",
+  "task": "cropland_ndvi_yield_proxy_regression",
+  "protocol": "5-fold Leave-One-City-Out (LOCO >= 135.1 km), strictly radar+terrain inputs (zero optical leakage)",
+  "honesty_note": "Predicts real chip-level cropland mean NDVI (WorldCover class 3) as a vegetation vigor / yield proxy using EOS-04 C-band SAR (including dual-pol RVI proxy) and CartoDEM 30 m only. No ground-truth harvest tonnage is bundled in v1.2.",
+  "num_cropland_chips": 1021,
+  "min_crop_frac": 0.1,
+  "cities": [
+    "anantapur",
+    "bengaluru",
+    "jaipur",
+    "patna",
+    "vizianagaram"
+  ],
+  "oof_summary": {
+    "mean_baseline": {
+      "mae": 0.0944,
+      "rmse": 0.1078,
+      "r2": -0.2635,
+      "spearman_rho": -0.5624
+    },
+    "sar_ridge": {
+      "mae": 0.0488,
+      "rmse": 0.0619,
+      "r2": 0.5826,
+      "spearman_rho": 0.7723
+    },
+    "sar_dem_ridge": {
+      "mae": 0.047,
+      "rmse": 0.0598,
+      "r2": 0.6108,
+      "spearman_rho": 0.8002
+    },
+    "sar_dem_hgbr": {
+      "mae": 0.0478,
+      "rmse": 0.0605,
+      "r2": 0.6022,
+      "spearman_rho": 0.784
+    }
+  },
+  "per_city": {
+    "anantapur": {
+      "mean_baseline": {
+        "mae": 0.0648,
+        "rmse": 0.0786,
+        "r2": -0.8728,
+        "spearman_rho": 0.0
+      },
+      "sar_ridge": {
+        "mae": 0.0502,
+        "rmse": 0.0657,
+        "r2": -0.3084,
+        "spearman_rho": 0.4522
+      },
+      "sar_dem_ridge": {
+        "mae": 0.0451,
+        "rmse": 0.06,
+        "r2": -0.0907,
+        "spearman_rho": 0.4508
+      },
+      "sar_dem_hgbr": {
+        "mae": 0.0562,
+        "rmse": 0.0709,
+        "r2": -0.5264,
+        "spearman_rho": 0.3813
+      }
+    },
+    "bengaluru": {
+      "mean_baseline": {
+        "mae": 0.1524,
+        "rmse": 0.1557,
+        "r2": -22.4819,
+        "spearman_rho": NaN
+      },
+      "sar_ridge": {
+        "mae": 0.085,
+        "rmse": 0.0903,
+        "r2": -6.8995,
+        "spearman_rho": 0.4356
+      },
+      "sar_dem_ridge": {
+        "mae": 0.0928,
+        "rmse": 0.0972,
+        "r2": -8.1457,
+        "spearman_rho": 0.5221
+      },
+      "sar_dem_hgbr": {
+        "mae": 0.0759,
+        "rmse": 0.0832,
+        "r2": -5.7065,
+        "spearman_rho": 0.4943
+      }
+    },
+    "jaipur": {
+      "mean_baseline": {
+        "mae": 0.0893,
+        "rmse": 0.1022,
+        "r2": -0.2596,
+        "spearman_rho": NaN
+      },
+      "sar_ridge": {
+        "mae": 0.0318,
+        "rmse": 0.0422,
+        "r2": 0.7853,
+        "spearman_rho": 0.9141
+      },
+      "sar_dem_ridge": {
+        "mae": 0.0292,
+        "rmse": 0.04,
+        "r2": 0.8073,
+        "spearman_rho": 0.9084
+      },
+      "sar_dem_hgbr": {
+        "mae": 0.033,
+        "rmse": 0.0421,
+        "r2": 0.7858,
+        "spearman_rho": 0.8818
+      }
+    },
+    "patna": {
+      "mean_baseline": {
+        "mae": 0.0915,
+        "rmse": 0.1028,
+        "r2": -2.5572,
+        "spearman_rho": NaN
+      },
+      "sar_ridge": {
+        "mae": 0.0626,
+        "rmse": 0.0717,
+        "r2": -0.7308,
+        "spearman_rho": 0.4337
+      },
+      "sar_dem_ridge": {
+        "mae": 0.0458,
+        "rmse": 0.054,
+        "r2": 0.0188,
+        "spearman_rho": 0.4328
+      },
+      "sar_dem_hgbr": {
+        "mae": 0.0526,
+        "rmse": 0.0642,
+        "r2": -0.3865,
+        "spearman_rho": 0.3684
+      }
+    },
+    "vizianagaram": {
+      "mean_baseline": {
+        "mae": 0.0833,
+        "rmse": 0.0914,
+        "r2": -4.6236,
+        "spearman_rho": 0.0
+      },
+      "sar_ridge": {
+        "mae": 0.0253,
+        "rmse": 0.0317,
+        "r2": 0.3244,
+        "spearman_rho": 0.6692
+      },
+      "sar_dem_ridge": {
+        "mae": 0.0362,
+        "rmse": 0.0418,
+        "r2": -0.1772,
+        "spearman_rho": 0.6998
+      },
+      "sar_dem_hgbr": {
+        "mae": 0.0289,
+        "rmse": 0.0368,
+        "r2": 0.0894,
+        "spearman_rho": 0.368
+      }
+    }
+  }
+}

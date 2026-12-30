@@ -1,0 +1,315 @@
+{
+  "schema_tag": "bhoomi-stac-v1.2",
+  "version_id": "7b67a36a5546fa8d",
+  "dataset_sha256": "7b67a36a5546fa8db2d5c3bedcc4ce42414b3d6842a953b4b92f7ceeb061d341",
+  "created_utc": "2026-12-30T04:49:04.427072+00:00",
+  "catalog_file": "catalog.json",
+  "catalog_sha256": "3be0952e23702ec5013b2bac78c083c12e115cd0ad822a27dfaf58e722bdd157",
+  "num_items": 20,
+  "items": [
+    {
+      "id": "anantapur_r01120_c03136",
+      "city": "anantapur",
+      "item_rel": "items/anantapur_r01120_c03136.json",
+      "item_sha256": "df65cbd210fe032c27f072a61356dd5e43b139a81ad0160d3739fce8ea18c850",
+      "assets_sha256": {
+        "dem": "8b05a069624827182be5332e2dbda91f940c790aa99875522db1e844082255a9",
+        "lulc_mask": "8ad1a39fe5a0e8f3f73f8a46de2da1cb8a6259ab563a5b2594b63d7102df73c0",
+        "optical": "6b039fe6c0a4208919143e083e00f7374e9b2ba4b3ec935cd91546e25b18c9b6",
+        "sar": "02fa4c6aecab1ae94c2fcf731cd8c3dbfc17edffd1d1f70452bc3d9124070a36",
+        "slope": "6b9dcfa80ce77a7bc7cbf5280a14d4d844aa2615101cdf219b318e58d5c70c5c",
+        "valid_mask": "dc829f901fb00d7ef97c1f82349576bf40eeb6ed18ec4b7eee9cde03bf2fab87",
+        "water_mask": "aa0a928dc6d860d7bfcb8f054e4e1bbf9b05e27194c4d57a236237cf6faf8db2"
+      }
+    },
+    {
+      "id": "anantapur_r03136_c01120",
+      "city": "anantapur",
+      "item_rel": "items/anantapur_r03136_c01120.json",
+      "item_sha256": "f234ec64adbba1a1464a775057103cde1842120d0bb4d4df6493b61f60a5a88c",
+      "assets_sha256": {
+        "dem": "e57a41e5de620e46944349fd35b0ad43b369c321375528cf2e2abaa77ccaef77",
+        "lulc_mask": "bda36d974fae3177b894fd3f0e58e8cf448e13f236b795e825ae204792518ba4",
+        "optical": "c07785f17a722cf406cd6ed6923cec4a1bd9af6fe742a641a7f40431ae50f8e9",
+        "sar": "01ab2c3146ae0d40b90e20400896205cac2482df312611f1b372121440a180f1",
+        "slope": "1c5e9c036aaeccea4efafb5d74d4978583a2e4c0f1f3351c686bce4202746229",
+        "valid_mask": "9d99e8cb6f1376c74a0786df4337c461175eb03370ea8c5ea3634e40db007a00",
+        "water_mask": "9d99e8cb6f1376c74a0786df4337c461175eb03370ea8c5ea3634e40db007a00"
+      }
+    },
+    {
+      "id": "anantapur_r03360_c02240",
+      "city": "anantapur",
+      "item_rel": "items/anantapur_r03360_c02240.json",
+      "item_sha256": "1123b9c773aa943e34d64816cbdac683a842488bbe561270948f21dc4aa80b6b",
+      "assets_sha256": {
+        "dem": "7bc16c6896a42e7dbd3088af517e93939a067b19f22f961b083631c099b68bb7",
+        "lulc_mask": "4b41a2e10a8c698d99fd376963f2e66d20130da416bea8285ff96a35157f52f2",
+        "optical": "03d62d30979d721c38bd05151f2a47a77a2443cdf5710e941a06ee8a31cc7a80",
+        "sar": "ffcc8ffc6b616a36ee5e83c31b48f3e6253b1ff0339080f78e39f79ade462d93",
+        "slope": "5e7da1b805823db416ba2d69a8582d854dd9459bb8daf5dcd6a258675972446e",
+        "valid_mask": "e9810ad9d4ab967250666c3945be10d369c2b8657d2eef4aff17f1f7ccc0bd09",
+        "water_mask": "22b067b47b27b3653cc19868dd7ca43654f60fc227e7d6f5dec3b3d67677fef1"
+      }
+    },
+    {
+      "id": "anantapur_r04256_c02688",
+      "city": "anantapur",
+      "item_rel": "items/anantapur_r04256_c02688.json",
+      "item_sha256": "65c4d004645b1537b16fef0c91868dc7e87b2555e5617f8b173b758f451f4962",
+      "assets_sha256": {
+        "dem": "64fead79f725883a0c9f2e5c9e9412b5047114cb0a9c50e69a3bc7edcc110fc2",
+        "lulc_mask": "4b50292e9193227598267c16878d495f4f0388e00e14069b761ac96cb74a3478",
+        "optical": "88f49dcd521491fa7238dae214f334026986b8c2d9e7851c42704e3c1b4498cc",
+        "sar": "8b8a4d87b95195414685421e39b75facce40390ab4b7c748fd4252ce60683000",
+        "slope": "665addce6ce5a4c3bad36afcbac37d017d05ba4ef498fd098e2f4f75d6f2fd1a",
+        "valid_mask": "f99d23181a45368d0933f27df767933fa88bca1d67cf4c2df0c5d4d7da4ab864",
+        "water_mask": "50d726652f5e7e591e5a240a8841ecd8096987950b7016b9a4105dad7862aaa2"
+      }
+    },
+    {
+      "id": "bengaluru_r05376_c04032",
+      "city": "bengaluru",
+      "item_rel": "items/bengaluru_r05376_c04032.json",
+      "item_sha256": "d58784986e13ffd3ee144e478790d9b691d0ca64af30ec6603efb44e3d5fce9f",
+      "assets_sha256": {
+        "dem": "d61786ff92b3aaf28555041016dd687958bd57b3cf4b96c6622fb770d0e57e13",
+        "lulc_mask": "a2e5b4b40a25ed4ef367ef809b79bff15d2fd9aeb5431ef15164d147eba5f692",
+        "optical": "f1f8aad5cefc06bb008c2599b40471f9c4889b48486e48940f24fe44bffc832a",
+        "sar": "1a9f56e846e5e38d54ea1338f6e76e3f109058eef9cfed880b6bef6b2edae667",
+        "slope": "43b92770a89672c7144a62c9c7d53731acc779830cf9e56c60352e5a10d79884",
+        "valid_mask": "55c8eb5ee43339c21225175a6e3efff1dfa3fc7f4e0070af2b35b489b3ed8635",
+        "water_mask": "57f07921543ef6ca4423823f46ea9505b123b8dfe45075522e49767dcf9ed033"
+      }
+    },
+    {
+      "id": "bengaluru_r05824_c01568",
+      "city": "bengaluru",
+      "item_rel": "items/bengaluru_r05824_c01568.json",
+      "item_sha256": "06052648135b54d4aa4b1927aaf9bd48dc8ec429daaabb81ba2d67610fd71069",
+      "assets_sha256": {
+        "dem": "e0ece5808b484c9613e89e16ed3bc73a894b94c45cacde508bc8bd823a0281c5",
+        "lulc_mask": "cc42f4d0231cae5b892b1e8ae31b48e7dd65f89d91f016589e5cd67793cc61d6",
+        "optical": "fdb5e1b02120825e4079bc7d3ec5070b201c7ca709517fd73971eaf29f8f9d9a",
+        "sar": "0dc282557a3b390072d426896232a5bf0f95e19250ce29de73564ad6596bf4c2",
+        "slope": "406d044d712bfd283ff0f6d539f399c8b606cec4ff20257ae233bc41cf251de4",
+        "valid_mask": "dcf79c6ab5add2c9dc4a923b534291018faf7961c8ea8c7e395b68e0a989c438",
+        "water_mask": "87433afc4cddd64b8b7c5d1d5dc2064d6737682736ca626e194f05f9a74fbdca"
+      }
+    },
+    {
+      "id": "bengaluru_r05824_c02912",
+      "city": "bengaluru",
+      "item_rel": "items/bengaluru_r05824_c02912.json",
+      "item_sha256": "0784224ddea451ed27688bf3c74e1f0968238348991124bc0d6ba1bef70bfe32",
+      "assets_sha256": {
+        "dem": "3f12621c7a20ba0cae02b3e6e1fbc0178b99bd0e890b22fd16aa376281eadd94",
+        "lulc_mask": "e82ed3ddc24d5a3080637bde6c75ca1136908e6dc6faf405a50bd9d20040171c",
+        "optical": "4ca90b242d26d1acec7e098e38c45c6be11754153435d4f5c721278f90b667e1",
+        "sar": "5b58d1dbd3776151468144222c964ff46ebb8fcf4730a96e0ad1a30e0d01cd14",
+        "slope": "7c7462d7f779d3144225c61b1d51e8f0edf9703e1cec77291601dccd0329f3d0",
+        "valid_mask": "447404ab43ecf9e9d25610cd3e230931e7c748d146c2bb01d334f41eabd4f7f2",
+        "water_mask": "8ec6983f76cb45f3f8b14f61ac47967a845a0367a7aa16a98278d479eb04d9b5"
+      }
+    },
+    {
+      "id": "bengaluru_r06720_c03136",
+      "city": "bengaluru",
+      "item_rel": "items/bengaluru_r06720_c03136.json",
+      "item_sha256": "1a2b4d2c6bc439213f72d81a7d3d937a0431d57819d4294b5997fd3f407516d8",
+      "assets_sha256": {
+        "dem": "5f41cf783d12f5ff8187905b7be139eff689fc376c348c1d235809cdc353f93c",
+        "lulc_mask": "e520bb4d19af4a0a89f0521cf526d0b7304e35301adcc323d4cb494c9c7b6af1",
+        "optical": "4294f70613bdaffed1bc5ec9f11e5b73e0d90a49dcc8a1a5b8fdab00c3d43d5b",
+        "sar": "d2e2026a68521de51a9d77a266e62d807c68f168b493b326afa6c2571f9cd273",
+        "slope": "d1b9b7758caff780095568aec7dcf5e2aaed5192e3c790c92a1017047dc9f6b2",
+        "valid_mask": "b7b6394e5b26c45e880323c9cecf5adc467234f621b56ba37f79e187a12ba258",
+        "water_mask": "3cd0073eef58518963c5511eace20c88175e640042e86b15fe1428ff564a1107"
+      }
+    },
+    {
+      "id": "jaipur_r00448_c04256",
+      "city": "jaipur",
+      "item_rel": "items/jaipur_r00448_c04256.json",
+      "item_sha256": "efc43df0a45a11a19267a7574b86f859a270932300e0135588f8217ea864e91b",
+      "assets_sha256": {
+        "dem": "bb10b1e4a9e66dea0fbe8484db4b59ac5534358ade7a37da4ff5d3206c67f72b",
+        "lulc_mask": "ea00fe02ee63bc1246f20d0b7da2745537a16238541bc0637c4b26175f97cf89",
+        "optical": "aba80b7fccdfbb708110e22297a2e4d7547482ce330fd99416a9f66c30ab9a78",
+        "sar": "da0d73801776baf2c8db03a110940063df9f0a340f3f450689a33684cefb1acf",
+        "slope": "3cd005ac1e458a01d6b919a8efeeaf080dc8678dc1657f82ccfa0cd887c052b0",
+        "valid_mask": "20ce1c453f01d91d01ac021fa35fff53dc74e1b9b28e1ff2cbd406136277efca",
+        "water_mask": "7824571623aa9e50dce37ec25c41aaf3760b03355e814634b191a439cd4317d7"
+      }
+    },
+    {
+      "id": "jaipur_r00672_c03136",
+      "city": "jaipur",
+      "item_rel": "items/jaipur_r00672_c03136.json",
+      "item_sha256": "b4256bd9dc4aa795b739788d986ac3bf79ec4bcdb7a54ab7ce821124f1c88de6",
+      "assets_sha256": {
+        "dem": "712cb38876ddc6126abee75872d8ce4a3d6131e68562fa837fdc5525534ba83f",
+        "lulc_mask": "0efabdf96594bdba80e3eb2edfeb0d8bff389565b2d7d3165727ae7518272e7c",
+        "optical": "416b94b8ad201f9a97dd3f76363ef5a052f676ddfccf58d6ca6b045b65368964",
+        "sar": "28813134e2cd75b38271088b086fd212707b11e618bdeeb092ff7de2cb9694f4",
+        "slope": "6409e6d071c861f8a747d54d1e5943fe307366c48f0eba2bbc0edc49d61d13ef",
+        "valid_mask": "6d45625b2d6dc99f2e560bcbd9d060c5962342bad5df071d0447363b70c6bb0b",
+        "water_mask": "7d9e8286a18cd1e416330f3e43c4f3665f699e9a222dd4f7a9990ecacb98f97e"
+      }
+    },
+    {
+      "id": "jaipur_r02016_c02240",
+      "city": "jaipur",
+      "item_rel": "items/jaipur_r02016_c02240.json",
+      "item_sha256": "f76352d9cc4d416b1e492195afc94dd78dfaa76d2177d82e7c5f44f9dea3446a",
+      "assets_sha256": {
+        "dem": "f7dc548abfb0e09b1bd4ec045ae3fdb1b193891fd47ec9498ab9813a6d1126f0",
+        "lulc_mask": "1b24719ab8fa833c3e433bdac557b470659cf1dcb3ed02a59c036477e6d79e14",
+        "optical": "54f31816a1fb0c6687b9de35f3eb3d247a12e99f5ef339cad98b5ddbcc783967",
+        "sar": "6468a031e5d60b7924711ce2f3a2b0b64162f4eca1145e06c4378afff80a35dd",
+        "slope": "36a1d651dd5c67fd218449280b3826a15f12b01711033cc65aa00c472a9230ea",
+        "valid_mask": "05f4535f7f0b938fb88fe89e97550e48a29178e976726ca531fba8ed45924638",
+        "water_mask": "de9f53ab497979354b16af52e84769abe9f121b4bf2da9bc92837c353166ca93"
+      }
+    },
+    {
+      "id": "jaipur_r03136_c03136",
+      "city": "jaipur",
+      "item_rel": "items/jaipur_r03136_c03136.json",
+      "item_sha256": "cbf3d8b43ca03b11510a4f1f61b1f6b926f04f6c51636e1aac005f1dcf6cd336",
+      "assets_sha256": {
+        "dem": "ecbaaf73396327dae12b675d6389c50c113048478cd8f61da17c145d0f46d9c8",
+        "lulc_mask": "b91fe8e5abd9be6b94af43772289839cf3e53bfd14a88743499813626e3c4779",
+        "optical": "9aef4ae8fd8fdf1f8d94aeed72a5e4927b03577a9c408fd3c57e6d8d8322f06f",
+        "sar": "e7d458397d2a6f0b39648dc5d270f2b2130d5cc040bb793d6935a04ab4771c98",
+        "slope": "86c54bc0eaf81c380b6af67c7e997976f6b6b3c861188bb46c0459f18e0beab1",
+        "valid_mask": "71dc9aabf747dffda434b27de66dd1c87c9d9e6f46150fe6d4939adc5ca8298f",
+        "water_mask": "659a440fec2c73b793b73091bf021d67b06f525bff67dd29c4b2d478e6eeb8ec"
+      }
+    },
+    {
+      "id": "patna_r00896_c03584",
+      "city": "patna",
+      "item_rel": "items/patna_r00896_c03584.json",
+      "item_sha256": "9a45df1f2d9c25453e5fed3967dac207ddd1e98a30b240d8184d24ee199f52cd",
+      "assets_sha256": {
+        "dem": "36eb49c45ab870ba1218e4394a5e4d7aad8e77b27d6aae4d8f0280ba216b7ef0",
+        "lulc_mask": "0ccfc3a3f96aa855be427ec32b8deae31dae216155cba78d9f41416be7b872bb",
+        "optical": "c069279d02ec173963ef09cfed7118f26523b8aad97ffa6c4e69ba176758c711",
+        "sar": "86b4ad825746a0cd8153baf15bb90ebce3da7a954d7c33f80290070e80d313ca",
+        "slope": "d38adb5913b4111027c071b1ec2c2378a6dedc978a2241d7f14de5a855a5a202",
+        "valid_mask": "3093b53e40ffa8c67b8c5f7c8a1b9d9dddfffbb5495ee2ab57a73d8e16e39bb6",
+        "water_mask": "6d7a617de24bfc69d607c50c2ec4b7a1ad154933cd85c0d147cfca5ac811c701"
+      }
+    },
+    {
+      "id": "patna_r01792_c02016",
+      "city": "patna",
+      "item_rel": "items/patna_r01792_c02016.json",
+      "item_sha256": "6235f423d007a7ed346d54ab8eae4627aeb1ab2638aa948e1b20ad6f4ebaa0b6",
+      "assets_sha256": {
+        "dem": "85890d9409e5a08e32aedf0ffaeae4535186a4a31d6aee6cde52cbef398e391b",
+        "lulc_mask": "170a32cac671505b56d94515d06a40ffb9ed3c02d55723458e8e9e395d00cff0",
+        "optical": "0fd74ab06d6e5b93e7908dd50fd996a9e928f4cce6cd47de53de92b362b3da68",
+        "sar": "ba7f7ceedca6388f1afdc87362854b5379f09eef8c110fb13a30510665d5ffa7",
+        "slope": "c6488a7cfe4f12a0683987b286c0bdea339bcb07a941ab3b5c94f39388fa98a9",
+        "valid_mask": "01b655d7cf62ba974275ba3d01241de383893232eca37d8e7c86e4ed0f35ff93",
+        "water_mask": "24aa49fb9d586c77eb2a34a5694f1ef129a902cdf0f86b04c49082ad6492528b"
+      }
+    },
+    {
+      "id": "patna_r02240_c04032",
+      "city": "patna",
+      "item_rel": "items/patna_r02240_c04032.json",
+      "item_sha256": "06679955cb0ec713b6eb6e44287363ddc53641123d27e815586f905fc29de1e2",
+      "assets_sha256": {
+        "dem": "1822fe77827debe051f8aa38d112c1029f9a364e7504dc62d901569a52d494cd",
+        "lulc_mask": "1fa10537f53dcafae198d0737f7640f5fd3ba426ff3518668d86dc6e78e05e1b",
+        "optical": "b01c2baa139632e7c1a051379b6fc20caae127e3601a719230be177048b6dd7a",
+        "sar": "8076d8ec2ac619dd399e1c9996dd74c2e172ddd6c807f75af2fd82fac276fda8",
+        "slope": "b54f341707ee3a63a0f63d0be25b1e84c3b359b9e238d1d078c2de16db936292",
+        "valid_mask": "0398790ac0608e4e61ab76da1558f116128595133d37f30f22bcaa153fed044f",
+        "water_mask": "e3e405f7bbafb7dc164266f57a65a48c49366e237d3b3e51bf6087a422cfba76"
+      }
+    },
+    {
+      "id": "patna_r02464_c03360",
+      "city": "patna",
+      "item_rel": "items/patna_r02464_c03360.json",
+      "item_sha256": "73b246e57018161cf5316642001c833604c75c1fc071bcf6a56b0d2d1a620034",
+      "assets_sha256": {
+        "dem": "1389743e152379d46986785b5fd58bef91bd049d14a0cbaf28f1fc0068242ae3",
+        "lulc_mask": "b0d82fadd409e17615e12af2bc3ece5479759db0c5945dc701e062ef8c5514e9",
+        "optical": "8dd2eb18bbe9822a90d262ddb5efc170c62d5b2f37d5119f0de67a22cda0fc1c",
+        "sar": "ed8de33afe2427b08e37402a1cb7eb181aee9a3078de2c59434fee8eab3f6ff2",
+        "slope": "7c35e05b196915871f282ba3cf325a0d2ea0e7014664c10d0558cbb79f7950bc",
+        "valid_mask": "d8909c6e44c8e503c7af9d2ade142431871d8fae70b3f64ce969d29ca1de7b0e",
+        "water_mask": "f1f5db8b229c6dc3488d0668763e849ca25107d6803d9742aa5d9bdb86938fcb"
+      }
+    },
+    {
+      "id": "vizianagaram_r00224_c05376",
+      "city": "vizianagaram",
+      "item_rel": "items/vizianagaram_r00224_c05376.json",
+      "item_sha256": "f384916fd7b03c8038a2b5f6a3489634653576d024375df5e2aa5455d09015ee",
+      "assets_sha256": {
+        "dem": "753503795ea7a646173082b525c9d71681651bc9befb4746ad5478a8e07b6c5b",
+        "lulc_mask": "bceb9d08f55efeb07219f20cbf0efecbc3e5da5e8388cea525e1432b7f3deec3",
+        "optical": "06982a72ed0f052043c76186c621c7b066330a966120d604881b291841bfd70c",
+        "sar": "3dcf5ef368d79282911fe0bc2c4d5a9fa05e0f6aec718174882648da97f3064e",
+        "slope": "895320226f2b86bb58eafa8016df916407816799e1537c95bec2447019a8f2b4",
+        "valid_mask": "18c4f31227cc16c8679b7a9ac038941b5f732a1ea92af2fbf852f760a25dd150",
+        "water_mask": "9246a7f853da199c8178e015a2833f62fa7c3a8550e15bdbb233929e24acc8d7"
+      }
+    },
+    {
+      "id": "vizianagaram_r00224_c05824",
+      "city": "vizianagaram",
+      "item_rel": "items/vizianagaram_r00224_c05824.json",
+      "item_sha256": "2390eb2de6e879b1145553db75d0e3c7a6a144fe74c5b5dee10526a952848ba5",
+      "assets_sha256": {
+        "dem": "105b5225da856cc4dcca32885cf916bf046d6559ae35ce1f74efad422c3b81a5",
+        "lulc_mask": "584f1117943d5316c82a5ea144e8b004c58f9b3de9331c6e76c65bf01c0021ad",
+        "optical": "0dfd323d0a351e37a161a072377e4f07da478d7bcfd9f7599d0d86585e7ea2da",
+        "sar": "563744045191f6ff71379f961767804ac7e28a4ee430329cf1e8c22ad608a12d",
+        "slope": "7da72b853b9ad0629b88d3308a847b7325fcc56775db57fa5c71b1ab87a79982",
+        "valid_mask": "3791e0bd78afe07919e9b2ca69e3f4379561786d35223b6a6914cf138c89f66c",
+        "water_mask": "d2e73671149e8b0084322a7377715c8bb7068355aeb817d5964d006a96407516"
+      }
+    },
+    {
+      "id": "vizianagaram_r01568_c06048",
+      "city": "vizianagaram",
+      "item_rel": "items/vizianagaram_r01568_c06048.json",
+      "item_sha256": "c311609b4c73d5c698c60685b149c28314570b8dd7e9e3d2ba7adf94a1fc75b1",
+      "assets_sha256": {
+        "dem": "c7e1fed764a77f32a6c44ad3ce55de11c9b6f8ff9abf9a80725a5927b699d0bd",
+        "lulc_mask": "d7754bec457ec4b9458a566de00d2fa0ea6f481cd0c646560570fefe5ae0321a",
+        "optical": "81547e467f418f2993174d6ff0b3a2950bc43c701b4fee92246b871f60de6f67",
+        "sar": "4852fa4b6bed3af7183030535aceea24c7a124d49f1713c4bddeed21fcef9253",
+        "slope": "9d39ee75bc2edc1364889f5e37c2026c66f18fbd882cc14369e6ea8bceecd119",
+        "valid_mask": "47aa0cfeff5dcb96d7237eb7afff69341a2cc8280eb9d69e8e71ff1a2aaf2faf",
+        "water_mask": "5cec80dad1130174e09230b67583949b903a3aa4e24a56b03133ac38c5ceaa8d"
+      }
+    },
+    {
+      "id": "vizianagaram_r01792_c06944",
+      "city": "vizianagaram",
+      "item_rel": "items/vizianagaram_r01792_c06944.json",
+      "item_sha256": "857c0bfcd9ac7e0ce44f6b9066322c7079decf9203055de020a7b0623ec4d24f",
+      "assets_sha256": {
+        "dem": "5e39bc034ef6c38c41343f9d7d3eb43eb216efc12ebcefc9ffc9b47bbfa11f2b",
+        "lulc_mask": "18ee4a031372469bf1696da05ee7cb51cf85786d500edd648632230e186199f8",
+        "optical": "5dec6b52f8f2044c233050513b32c134d62c5b301fb0847394098c415856b99d",
+        "sar": "b440f96b1941f4d3ce0932a402e57f663854f982cb47c3b2d8839bd492be1fa8",
+        "slope": "565ebc3134ae08474cd53fd54a6bb4511e04c810129d9cf41f5dda2891082acf",
+        "valid_mask": "7fb4d112da2d9e8b33e2289df7182a8ffdc1800c9f8ee7fccaed94237f0da235",
+        "water_mask": "e536194a7ac65ebce31227a80d9e1bdf5e48dc73ce4c9e284d03801de368bcac"
+      }
+    }
+  ],
+  "metadata": {
+    "subset_chips": 20,
+    "source_schema": "2.1"
+  }
+}

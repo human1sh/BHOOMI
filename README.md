@@ -107,6 +107,18 @@ Verified **`max_abs_err = 0.0`** parity across all 7 assets (`140/140` valid COG
 
 ---
 
+## 4b. `v1.2` Cloud-Scale Data Engineering, Disaster/Yield Probes & RS Physics QA
+
+Measured on the same real `1,053`-chip, `5`-fold `LOCO ≥ 135.1 km` ISRO archive (`pytest -q`: **38/38 passed** offline):
+
+- **Cloud-Native `v1.2` ([cloud_native_bench.json](outputs/reports/cloud_native_bench.json)):** `Zarr v3` chunk sweep (`1×4×56×56` `258.4 ms` → **`1×4×224×224` `39.2 ms` full / `11.4 ms` `112×112` window**, `3.40 MB`; `4×4×112×112` **`32.8 ms` full**); local **`dask.distributed`** (2 workers) **`11.68 chips/s`**; sharded PyTorch **`STACShardIterableDataset`** **`12.11 chips/s`**; **SHA-256 dataset manifest** (`outputs/stac/version_manifest.json`, version `7b67a36a5546fa8d`, `140/140` assets verified).
+- **Inundation / Disaster-Mapping Probe ([flood_disaster_bench.json](outputs/reports/flood_disaster_bench.json)):** *WorldCover class-5 water/wetland proxy + `100%` cloud blackout* — `MNDWI` drops `AUC 0.857 → 0.500` (`IoU 0.000`); `EOS-04` thresh holds **`IoU 0.196 / AUC 0.882`**; cloud-gated `multimodal_logreg` hits **`AUC 0.931`** clear / **`0.904`** (`EOS-04 + CartoDEM`) blackout.
+- **All-Weather Cropland Vigor / Yield-Proxy Regression ([phenology_yield_proxy_eval.json](outputs/reports/phenology_yield_proxy_eval.json)):** *`1,021` cropland chips, strictly zero optical input (`EOS-04` RVI/HH/HV + `CartoDEM` → mean cropland NDVI proxy)* — **`sar_dem_ridge` `#1`** (`MAE 0.0470`, **`R² 0.6108`**, **`ρ = 0.8002`**), beating `HistGBR` (`R² 0.6022`, `ρ = 0.7840`) and `mean_baseline` (`R² -0.2635`).
+- **Atmospheric Correction & SAR `γ⁰` RTC QA ([atm_corr_rtc_qa.json](outputs/reports/atm_corr_rtc_qa.json)):** `DOS1` lowers cross-biome Wasserstein-1 shift (`0.042 → 0.023` Anantapur, `0.031 → 0.016` Patna, `0.022 → 0.009` Vizianagaram) and improves `NDVI` Cohen's *d* in 4/5 biomes (whereas `p5–p95` helps Jaipur/Patna but drops Anantapur `0.29 → 0.13`). `CartoDEM 30 m` `γ⁰` RTC delta: flat Patna/Jaipur `0.003 dB` p95 vs. Anantapur `0.190` / Bengaluru `0.169` / Vizianagaram `0.154 dB` p95.
+- **Optional GEE Exporter:** [scripts/fetch_gee_s1s2_cog.py](scripts/fetch_gee_s1s2_cog.py) (`--dry-run` verified; emits BHOOMI-compatible `STAC 1.0.0` schema for `S2_SR_HARMONIZED` + `SCL`, `S1_GRD`, and `GLO-30` DEM).
+
+---
+
 ## 5. Limitations & Next Research Milestones
 
 - **Scope (`v1.1`):** Multi-GeoFM *evaluation benchmark, leak-free SAR–optical contrastive SSL adaptation, & cloud-native EO infrastructure* using third-party open-weights models (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA ViT-Base`). **VLM evaluation** and dense patch-level SSL (`MAE`/`DINO`) are **not** included yet.

@@ -1,33 +1,87 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.2",
   "subset_chips": 20,
   "formats": {
     "npz": {
       "disk_mb": 9.14,
-      "full_read_sec": 0.1815,
-      "chips_per_sec": 110.22,
-      "single_chip_ms_median": 3.86,
+      "full_read_sec": 0.0936,
+      "chips_per_sec": 213.72,
+      "single_chip_ms_median": 1.86,
       "peak_python_mb": 1.22
     },
     "stac_cog_dask": {
       "disk_mb": 12.57,
-      "full_read_sec": 5.0989,
-      "chips_per_sec": 3.92,
-      "single_chip_ms_median": 54.26,
-      "peak_python_mb": 14.91,
-      "lazy_catalog_open_20_ms": 1125.37
+      "full_read_sec": 4.4759,
+      "chips_per_sec": 4.47,
+      "single_chip_ms_median": 40.47,
+      "peak_python_mb": 14.87,
+      "lazy_catalog_open_20_ms": 783.47
     },
     "zarr_v3": {
       "disk_mb": 10.69,
-      "full_read_sec": 1.3617,
-      "chips_per_sec": 14.69,
-      "single_chip_ms_median": 16.88,
-      "peak_python_mb": 24.71
+      "full_read_sec": 1.1136,
+      "chips_per_sec": 17.96,
+      "single_chip_ms_median": 16.05,
+      "peak_python_mb": 24.73
     }
   },
   "notes": {
     "stac_single_chip_op": "lazy 112x112 optical tile read via rioxarray/dask (partial HTTP range-ready)",
     "zarr_single_chip_op": "lazy 112x112 optical chunk read via xarray.open_zarr",
     "npz_single_chip_op": "full 224x224 optical array read (NPZ cannot do partial spatial windowing)"
+  },
+  "zarr_v3_chunk_sweep": [
+    {
+      "chunks": "1x4x56x56",
+      "disk_mb": 3.638,
+      "full_read_ms": 258.36,
+      "random_112x112_ms_median": 13.99
+    },
+    {
+      "chunks": "1x4x112x112",
+      "disk_mb": 3.528,
+      "full_read_ms": 86.26,
+      "random_112x112_ms_median": 14.03
+    },
+    {
+      "chunks": "1x4x224x224",
+      "disk_mb": 3.4,
+      "full_read_ms": 39.24,
+      "random_112x112_ms_median": 11.44
+    },
+    {
+      "chunks": "4x4x112x112",
+      "disk_mb": 3.536,
+      "full_read_ms": 32.83,
+      "random_112x112_ms_median": 14.31
+    }
+  ],
+  "dask_distributed": {
+    "n_items": 20,
+    "n_workers": 2,
+    "threads_per_worker": 1,
+    "assets": [
+      "optical",
+      "sar",
+      "dem"
+    ],
+    "total_elements": 7024640,
+    "cluster_exec_sec": 1.7122,
+    "total_with_startup_sec": 1.8113,
+    "chips_per_sec_exec": 11.68
+  },
+  "pytorch_iterable_loader": {
+    "batch_size": 4,
+    "num_batches": 5,
+    "num_items": 20,
+    "elapsed_sec": 1.6515,
+    "chips_per_sec": 12.11
+  },
+  "dataset_versioning": {
+    "manifest_path": "outputs/stac/version_manifest.json",
+    "version_id": "7b67a36a5546fa8d",
+    "dataset_sha256_prefix": "7b67a36a5546fa8db2d5c3be",
+    "verified": true,
+    "checked_assets": 140
   }
 }
