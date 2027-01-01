@@ -53,6 +53,7 @@ Same strict 5-fold `LOCO ≥ 135 km` splits across **5 imbalanced LULC classes**
 - **Uncertainty calibration:** **`Clay v1.5` (fold phys.) `#1`** (`ECE 0.0391`, **`3.2×` better** than `RF` `0.1246`, beating `Prithvi`'s `0.0580` by 33%!), `test_anantapur` hits **`ECE 0.0096`**.
 - **100% monsoon cloud blackout (`m_opt == 0`):** **`FusionUNet` `#1`** (`0.3025` / `0.3579` water IoU), `Clay v1.5` z-score `#2` (`0.2969` / `0.3232`), `DOFA + LoRA` `#3` (`0.2926` / `0.3440`).
 - **Zero-shot `24 m → 5.0 m` grid (`~5.8 m` native) 3-band `LISS-4` (no SWIR):** **`DOFA` dominates** (`DOFA Probe 0.3947 / water 0.741 / ECE 0.0764`; `DOFA + LoRA 0.3804 / water 0.749`). **Falsified hypothesis on `Clay`:** switching `Clay` from per-chip z-score (`0.2298 / water 0.032 / ECE 0.183`) to global fold physical scaling made `LISS-4` *worse* (`0.1609 / water 0.016 / ECE 0.285`), proving Clay's drop is genuine cross-sensor / missing-SWIR / `GSD=5.0` shift sensitivity rather than per-chip normalization.
+- **Paired 5-fold statistical audit ([stat_significance_audit.json](outputs/reports/stat_significance_audit.json)):** `Clay v1.5` (fold phys.) significantly outperforms `DOFA+LoRA` (`+7.74 pts`, 5/5 folds, $p=0.025$) and `FusionUNet` calibration (`-0.103 ECE`, 5/5 folds, $p=0.025$), beats `RF` on 5/5 folds (`+3.85 pts`, 95% paired bootstrap CI `[+1.47, +7.30]`), and honestly notes that `Clay` vs. `Prithvi-EO-2.0` (`+1.36 pts`, 4/5 folds, $t=1.22, p=0.29$) sits within single-seed fold variance.
 - **Modality ablation (`DOFA + LoRA`):** `liss3_only 0.2694` · `eos04_only 0.2636` · `liss3_eos04 0.2625` · **`liss3_eos04_dem 0.2881`** (`+2.56 pts` from gated `CartoDEM`).
 
 | 5-City LOCO mIoU & Calibration ECE | Label Efficiency & Monsoon Cloud Sweep |
@@ -88,9 +89,9 @@ Verified **`max_abs_err = 0.0`** parity across all 7 assets (`140/140` valid COG
 
 | Format (20 chips, 7 assets) | Disk | Full Read | Single `112×112` Window | Best For |
 | :--- | ---: | ---: | ---: | :--- |
-| **`NPZ`** *(monolithic)* | `9.14 MB` | **`110.2 chips/s`** | `3.86 ms` *(full chip only)* | Local bulk training |
-| **`Zarr v3`** *(chunked cube)* | `10.69 MB` | `14.7 chips/s` | **`16.88 ms`** *(chunked)* | Cloud/HPC ML slicing (`3.7×` faster than COG) |
-| **`STAC 1.0 + COG + Dask`** | `12.57 MB` | `3.9 chips/s` | `54.26 ms` *(range-ready)* | Catalog discovery & HTTP range reads |
+| **`NPZ`** *(monolithic)* | `9.14 MB` | **`213.7 chips/s`** | `1.86 ms` *(full chip only)* | Local bulk training |
+| **`Zarr v3`** *(chunked cube)* | `10.69 MB` | `18.0 chips/s` | **`16.05 ms`** *(chunked)* | Cloud/HPC ML slicing (`2.5×` faster than COG) |
+| **`STAC 1.0 + COG + Dask`** | `12.57 MB` | `4.5 chips/s` | `40.47 ms` *(range-ready)* | Catalog discovery & HTTP range reads |
 
 ![Cloud-Native Storage Benchmark](outputs/figures/26_cloud_native_bench.png)
 
@@ -111,7 +112,7 @@ Verified **`max_abs_err = 0.0`** parity across all 7 assets (`140/140` valid COG
 
 ## 4b. `v1.2` Cloud-Native Data Engineering (Local Benchmarks), Disaster/Yield Probes & RS Physics QA
 
-Measured on the same real `1,053`-chip, `5`-fold `LOCO ≥ 135.1 km` ISRO archive (`pytest -q`: **38/38 passed** offline):
+Measured on the same real `1,053`-chip, `5`-fold `LOCO ≥ 135.1 km` ISRO archive (`pytest -q`: **41/41 passed** offline):
 
 - **Cloud-Native `v1.2` ([cloud_native_bench.json](outputs/reports/cloud_native_bench.json)):** `Zarr v3` chunk sweep (`1×4×56×56` `258.4 ms` → **`1×4×224×224` `39.2 ms` full / `11.4 ms` `112×112` window**, `3.40 MB`; `4×4×112×112` **`32.8 ms` full**); local **`dask.distributed`** (2 workers) **`11.68 chips/s`**; sharded PyTorch **`STACShardIterableDataset`** **`12.11 chips/s`**; **SHA-256 dataset manifest** (`outputs/stac/version_manifest.json`, version `7b67a36a5546fa8d`, `140/140` assets verified).
 - **Inundation / Disaster-Mapping Probe ([flood_disaster_bench.json](outputs/reports/flood_disaster_bench.json)):** *WorldCover class-5 water/wetland proxy + `100%` cloud blackout* — `MNDWI` drops `AUC 0.857 → 0.500` (`IoU 0.000`); `EOS-04` thresh holds **`IoU 0.196 / AUC 0.882`**; cloud-gated `multimodal_logreg` hits **`AUC 0.931`** clear / **`0.904`** (`EOS-04 + CartoDEM`) blackout.
@@ -124,6 +125,7 @@ Measured on the same real `1,053`-chip, `5`-fold `LOCO ≥ 135.1 km` ISRO archiv
 ## 5. Limitations & Next Research Milestones
 
 - **Scope (`v1.2`):** Multi-GeoFM *evaluation benchmark, leak-free SAR–optical contrastive SSL adaptation, & cloud-native EO infrastructure (benchmarked locally on 1,053 chips)* using third-party open-weights models (`Clay v1.5`, `Prithvi-EO-2.0-300M`, `DOFA ViT-Base`). **VLM evaluation** and dense patch-level SSL (`MAE`/`DINO`) are **not** included yet.
+- **Causal `Clay v1.5` 2×2 `LISS-4` ablation (ready for Colab T4):** Run `scripts/run_clay_liss4_ablation.py` on Bengaluru to causally decompose `Clay`'s `LISS-4` drop into exact telescoping terms ($\Delta_{\text{SWIR}} + \Delta_{\text{sensor}} + \Delta_{\text{GSD}}$).
 - **Cross-season `SpotDiff` pair:** Run `scripts/run_bitemporal_cd.py` on a real pre- vs. post-monsoon `LISS-3 + EOS-04` pair with pretrained `DOFA_ViT_base` (replacing the 5-day Dec revisit `tiny` check).
 - **Dense SSL & LR warmup:** Replace global chip-pooled InfoNCE with patch-level/dense SAR–optical contrastive objectives and lower unfrozen LoRA LR to close the `-0.99 pt` clear-sky gap and stabilize `dofa_ssl_lora`.
 - **VLM semantic interpretation:** Evaluate any future vision-language interpretation separately from pixel-level segmentation metrics.
@@ -146,6 +148,7 @@ C2_BHOOMI/
 
 ```bash
 pytest -q                                                                  # Offline CPU suite
+python scripts/run_stat_audit.py                                           # Paired 5-fold LOCO significance & bootstrap CI audit
 python scripts/export_stac_cog.py --per-city 4 --export-zarr               # STAC/COG/Zarr export + parity check
 python scripts/bench_cloud_native.py                                       # Disk/throughput/latency benchmark
 python scripts/run_patch_retrieval.py --backend spectral_sar_dem           # 1,053-chip cross-city retrieval

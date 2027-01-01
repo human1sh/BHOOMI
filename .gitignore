@@ -60,3 +60,8 @@ Thumbs.db
 HANDOFF.md
 SPEC*.md
 hf_release/
+
+# Local publication / LaTeX / arXiv files (kept local only)
+paper/
+
+
